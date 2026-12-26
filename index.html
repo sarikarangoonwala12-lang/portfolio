@@ -138,8 +138,8 @@
     .terminal-gold { color:#F6C467; }
     .terminal-cursor { background-color:#34D399; }
 
-    html[data-theme="day"] #projects .project-header-badge { background-color:#e5efe8; color:#1b4931; border:1px solid #b7d6c4; }
-    html[data-theme="night"] #projects .project-header-badge { background-color:rgba(18,48,38,0.95); color:#5eead4; border:1px solid rgba(45,212,191,0.35); }
+    html[data-theme="day"] #projects .project-header-badge, html[data-theme="day"] #project-brief-view .project-header-badge { background-color:#e5efe8; color:#1b4931; border:1px solid #b7d6c4; }
+    html[data-theme="night"] #projects .project-header-badge, html[data-theme="night"] #project-brief-view .project-header-badge { background-color:rgba(18,48,38,0.95); color:#5eead4; border:1px solid rgba(45,212,191,0.35); }
     html[data-theme="day"] #projects .project-tech-pill { background-color:#FAF7F0; color:#36443A; border:1px solid #DCD0BD; }
     html[data-theme="night"] #projects .project-tech-pill { background-color:#112830; color:#b8d0d9; border:1px solid rgba(52,211,153,0.16); }
     html[data-theme="night"] #projects .project-btn-live, html[data-theme="night"] #projects .project-gh-btn { background-color:#151E2B; color:#fff; border:1px solid #46516A; }
@@ -185,8 +185,8 @@
     html[data-theme="night"] #projects p.leading-relaxed { color: #94a3b8 !important; }
     html[data-theme="night"] #projects .font-['Caveat'] { color: #f6bc63 !important; }
     html[data-theme="night"] #projects .project-mentor-label { color: #7dd3fc !important; opacity: 0.9; }
-    html[data-theme="night"] #projects .project-header-badge { background-color: rgba(18, 48, 38, 0.95) !important; color: #5eead4 !important; border-color: rgba(45, 212, 191, 0.35) !important; }
-    html[data-theme="day"] #projects .project-header-badge { background-color: #e5efe8 !important; color: #1b4931 !important; border: 1px solid #b7d6c4 !important; }
+    html[data-theme="night"] #projects .project-header-badge, html[data-theme="night"] #project-brief-view .project-header-badge { background-color: rgba(18, 48, 38, 0.95) !important; color: #5eead4 !important; border-color: rgba(45, 212, 191, 0.35) !important; }
+    html[data-theme="day"] #projects .project-header-badge, html[data-theme="day"] #project-brief-view .project-header-badge { background-color: #e5efe8 !important; color: #1b4931 !important; border: 1px solid #b7d6c4 !important; }
     html[data-theme="day"] #projects .project-mentor-label { color: #43624e !important; }
     html[data-theme="day"] #projects .font-['Caveat'] { color: var(--accent-gold) !important; }
     html[data-theme="night"] #projects .grid.grid-cols-3, body.theme-night #projects .grid.grid-cols-3 { background-color: #08151c !important; border: 1px solid rgba(52, 211, 153, 0.15) !important; box-shadow: none !important; }
@@ -482,7 +482,7 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
             </div>
           </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 md:gap-3.5 mb-6 w-full" id="skills-grid">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 md:gap-3.5 mb-6 w-full" id="skills-grid">
           <button class="theme-chip p-3 rounded-xl border flex items-center text-left gap-2.5 cursor-pointer group" data-cat="core" data-note="Python 3.11 — Primary language across all 4 ML & retail analytics pipelines." onclick="inspectSkill(this)" type="button"><div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center font-mono font-bold text-xs theme-green">Py</div><div class="min-w-0 flex-1"><h3 class="font-semibold text-xs sm:text-sm truncate">Python</h3><p class="text-[10px] font-mono theme-text-sub opacity-80 truncate">Core Language</p></div></button>
           <button class="theme-chip p-3 rounded-xl border flex items-center text-left gap-2.5 cursor-pointer group" data-cat="core" data-note="SQL — Joins, CTEs, aggregations & HackerRank certified query design." onclick="inspectSkill(this)" type="button"><div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center font-mono font-bold text-xs theme-gold">SQL</div><div class="min-w-0 flex-1"><h3 class="font-semibold text-xs sm:text-sm truncate">SQL</h3><p class="text-[10px] font-mono theme-text-sub opacity-80 truncate">Relational Query</p></div></button>
           <button class="theme-chip p-3 rounded-xl border flex items-center text-left gap-2.5 cursor-pointer group" data-cat="ml" data-note="Scikit-Learn — Gradient Boosting, HistGradientBoosting & stratified validation." onclick="inspectSkill(this)" type="button"><div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center font-mono font-bold text-xs theme-green">SK</div><div class="min-w-0 flex-1"><h3 class="font-semibold text-xs sm:text-sm truncate">Scikit-Learn</h3><p class="text-[10px] font-mono theme-text-sub opacity-80 truncate">ML Modeling</p></div></button>
@@ -496,7 +496,7 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
           <button class="theme-chip p-3 rounded-xl border flex items-center text-left gap-2.5 cursor-pointer group" data-cat="viz" data-note="Seaborn — Distribution violins, heatmaps & residual diagnostics." onclick="inspectSkill(this)" type="button"><div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green"><span class="material-symbols-outlined text-[17px]">water_drop</span></div><div class="min-w-0 flex-1"><h3 class="font-semibold text-xs sm:text-sm truncate">Seaborn</h3><p class="text-[10px] font-mono theme-text-sub opacity-80 truncate">Statistical Visuals</p></div></button>
           <button class="theme-chip p-3 rounded-xl border flex items-center text-left gap-2.5 cursor-pointer group" data-cat="viz" data-note="Power BI — Executive KPI scorecards & DAX-driven reporting." onclick="inspectSkill(this)" type="button"><div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center font-mono font-bold text-xs theme-gold">BI</div><div class="min-w-0 flex-1"><h3 class="font-semibold text-xs sm:text-sm truncate">Power BI</h3><p class="text-[10px] font-mono theme-text-sub opacity-80 truncate">BI Dashboards</p></div></button>
           <button class="theme-chip p-3 rounded-xl border flex items-center text-left gap-2.5 cursor-pointer group" data-cat="core" data-note="MySQL / MariaDB — Normalized schema modeling & structured ingestion." onclick="inspectSkill(this)" type="button"><div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green"><span class="material-symbols-outlined text-[17px]">database</span></div><div class="min-w-0 flex-1"><h3 class="font-semibold text-xs sm:text-sm truncate">MySQL / MariaDB</h3><p class="text-[10px] font-mono theme-text-sub opacity-80 truncate">RDBMS Storage</p></div></button>
-          <a class="theme-chip p-3 rounded-xl border flex items-center text-left gap-2.5 cursor-pointer group no-underline" data-cat="core" data-note="Git / GitHub — Versioned repos & reproducible project docs." href="https://github.com/Pratham719" rel="noopener noreferrer" target="_blank"><div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-gold"><span class="material-symbols-outlined text-[17px]">hub</span></div><div class="min-w-0 flex-1"><h3 class="font-semibold text-xs sm:text-sm truncate">Git / GitHub</h3><p class="text-[10px] font-mono theme-text-sub opacity-80 truncate">Version Control ↗</p></div></a>
+          <button class="theme-chip p-3 rounded-xl border flex items-center text-left gap-2.5 cursor-pointer group" data-cat="core" data-note="Git / GitHub — Versioned repos & reproducible project docs." onclick="inspectSkill(this)" type="button"><div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-gold"><span class="material-symbols-outlined text-[17px]">hub</span></div><div class="min-w-0 flex-1"><h3 class="font-semibold text-xs sm:text-sm truncate">Git / GitHub</h3><p class="text-[10px] font-mono theme-text-sub opacity-80 truncate">Version Control</p></div></button>
         </div>
         <div class="p-5 sm:p-6 rounded-2xl card-in-sec-b border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
           <div class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full flex-shrink-0 animate-pulse" style="background-color:var(--accent-gold);"></span><p class="text-xs sm:text-sm font-mono theme-text-sub" id="skill-inspector-note">Click any skill badge above to inspect how it is applied in production projects.</p></div>
@@ -516,22 +516,22 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
       </div>
     </div>
     <div class="mb-8" id="brief-header">
-      <div class="flex flex-wrap items-center gap-3 mb-3">
-        <span class="px-3 py-0.5 rounded-full text-xs font-mono font-semibold uppercase" id="brief-company" style="background-color:var(--btn-primary-bg);color:var(--btn-primary-text);"></span>
-        <span class="font-['Caveat'] text-2xl theme-handwritten" id="brief-category"></span>
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="px-2 sm:px-3 py-0.5 rounded-full text-[10px] sm:text-xs font-mono font-semibold uppercase project-header-badge whitespace-nowrap shrink-0" id="brief-company"></span>
+        <span class="font-['Caveat'] text-lg sm:text-2xl theme-handwritten text-right whitespace-nowrap shrink-0 ml-auto" id="brief-category"></span>
       </div>
       <h3 class="font-['Fraunces'] text-3xl sm:text-4xl font-normal text-current" id="brief-title"></h3>
     </div>
     <div class="space-y-8">
-      <div class="p-6 rounded-2xl theme-inner border border-[var(--border-color)]">
-        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">target</span><span>What it does</span></h4>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">target</span><span>01 // What it does</span></h4>
         <div class="flex flex-wrap items-end justify-between gap-4">
           <p class="text-sm sm:text-base leading-relaxed text-current max-w-2xl" id="brief-what"></p>
-          <div class="text-right shrink-0"><div class="text-2xl font-mono font-bold theme-green leading-none" id="brief-headline-val"></div><div class="text-[11px] font-mono theme-text-sub mt-1" id="brief-headline-label"></div></div>
+          <div class="text-right shrink-0"><div class="text-lg sm:text-xl font-mono font-bold theme-green leading-none" id="brief-headline-val"></div><div class="text-[11px] font-mono theme-text-sub mt-1" id="brief-headline-label"></div></div>
         </div>
       </div>
       <div>
-        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">database</span><span>The data</span></h4>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">database</span><span>02 // The data</span></h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Source</div><p class="text-sm leading-relaxed text-current" id="brief-data-source"></p></div>
           <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Rows</div><p class="text-sm leading-relaxed text-current" id="brief-data-rows"></p></div>
@@ -541,7 +541,7 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         </div>
       </div>
       <div>
-        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">route</span><span>How it was built</span></h4>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">route</span><span>03 // How it was built</span></h4>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-gold mb-1.5">Step 1</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-1"></p></div>
           <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-gold mb-1.5">Step 2</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-2"></p></div>
@@ -550,25 +550,25 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         </div>
       </div>
       <div>
-        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">insights</span><span>What came out</span></h4>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">insights</span><span>04 // What came out</span></h4>
         <div class="p-5 rounded-xl theme-inner border border-[var(--border-color)]">
           <div class="text-xs font-mono theme-text-sub mb-1" id="brief-result-label"></div>
-          <div class="text-2xl font-mono font-bold theme-green mb-1" id="brief-result-val"></div>
+          <div class="text-xs sm:text-sm font-mono font-bold theme-green mb-1" id="brief-result-val"></div>
           <p class="text-xs theme-text-sub leading-relaxed" id="brief-result-exp"></p>
-          <p class="text-xs font-mono theme-text-sub mt-3" id="brief-result-2"></p>
+          <p class="text-xs sm:text-sm font-mono theme-text-sub mt-3" id="brief-result-2"></p>
           <div class="space-y-2 text-xs sm:text-sm theme-text-sub border-t border-[var(--border-color)] pt-4 mt-4">
             <p class="flex items-start gap-2"><span class="material-symbols-outlined text-[15px] theme-green shrink-0 mt-[2px]">trending_up</span><span id="brief-note-1"></span></p>
             <p class="flex items-start gap-2"><span class="material-symbols-outlined text-[15px] theme-gold shrink-0 mt-[2px]">trending_up</span><span id="brief-note-2"></span></p>
           </div>
         </div>
       </div>
-      <div class="p-6 rounded-2xl theme-inner border border-[var(--border-color)]">
-        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">school</span><span>What I learnt</span></h4>
-        <p class="text-sm leading-relaxed text-current" id="brief-learnt"></p>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">layers</span><span>05 // Stack</span></h4>
+        <div class="flex flex-wrap gap-2" id="brief-tools"></div>
       </div>
       <div>
-        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">layers</span><span>Stack</span></h4>
-        <div class="flex flex-wrap gap-2" id="brief-tools"></div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">school</span><span>06 // What I learnt</span></h4>
+        <p class="text-sm leading-relaxed text-current" id="brief-learnt"></p>
       </div>
       <div class="flex flex-wrap items-center gap-4 pt-2" id="brief-links">
         <a class="min-h-[44px] px-6 py-3 rounded-xl text-xs font-mono hover:opacity-90 flex items-center gap-2 shadow font-medium cursor-pointer" href="#" id="brief-link-live" rel="noopener noreferrer" target="_blank" style="background-color:var(--btn-primary-bg);color:var(--btn-primary-text);"><span class="material-symbols-outlined text-[16px]">visibility</span><span>Live Demo Application</span></a>
@@ -979,7 +979,7 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
           what: 'Scores B2B SaaS accounts for churn risk ahead of renewal, and puts the risk in a six-tab Streamlit dashboard.',
           headline: ['0.762', 'balanced F1-score'],
           data: {
-            source: 'Five linked SaaS tables from the Naviotech internship project.',
+            source: 'Kaggle',
             rows: '500 enterprise accounts, one row each, 110 of them churned.',
             cols: '24 behavioral and contract attributes: license utilization, seat allocation, active days, payment cadence, support tickets.',
             target: 'Churn, meaning whether the account cancels at renewal.',
