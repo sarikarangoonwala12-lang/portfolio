@@ -178,6 +178,57 @@
     #lab .lab-elbow-svg { width:100%; height:62px; display:block; }
     @media (max-width:639px) { #lab .lab-metrics-strip { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (prefers-reduced-motion:reduce) { .star-1,.star-2,.star-3,.firefly,.sun-rays-spin,.cloud-drift-slow,.cloud-drift-mid,.cloud-drift-fast { animation:none !important; } }
+  <style id="projects-theme-css">
+    html[data-theme="night"] #projects, body.theme-night #projects { background-color: #07121e !important; }
+    html[data-theme="night"] #project-churn, html[data-theme="night"] #project-flight, html[data-theme="night"] #project-nassau, html[data-theme="night"] #project-coffee, body.theme-night #project-churn, body.theme-night #project-flight, body.theme-night #project-nassau, body.theme-night #project-coffee { background-color: #0d1e26 !important; border: 1px solid rgba(52, 211, 153, 0.2) !important; box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.6) !important; color: #cbd5e1 !important; }
+    html[data-theme="night"] #projects h3 { color: #f1f5f9 !important; }
+    html[data-theme="night"] #projects p.leading-relaxed { color: #94a3b8 !important; }
+    html[data-theme="night"] #projects .font-['Caveat'] { color: #f6bc63 !important; }
+    html[data-theme="night"] #projects .project-mentor-label { color: #7dd3fc !important; opacity: 0.9; }
+    html[data-theme="night"] #projects .project-header-badge { background-color: rgba(18, 48, 38, 0.95) !important; color: #5eead4 !important; border-color: rgba(45, 212, 191, 0.35) !important; }
+    html[data-theme="day"] #projects .project-header-badge { background-color: #e5efe8 !important; color: #1b4931 !important; border: 1px solid #b7d6c4 !important; }
+    html[data-theme="day"] #projects .project-mentor-label { color: #43624e !important; }
+    html[data-theme="day"] #projects .font-['Caveat'] { color: var(--accent-gold) !important; }
+    html[data-theme="night"] #projects .grid.grid-cols-3, body.theme-night #projects .grid.grid-cols-3 { background-color: #08151c !important; border: 1px solid rgba(52, 211, 153, 0.15) !important; box-shadow: none !important; }
+    html[data-theme="night"] #projects .grid.grid-cols-3 p.font-mono { color: #7e9ca9 !important; }
+    html[data-theme="night"] #projects .grid.grid-cols-3 p.font-bold { color: #f8fafc !important; }
+    html[data-theme="night"] #projects .project-tech-pill, body.theme-night #projects .project-tech-pill { background-color: #112830 !important; color: #b8d0d9 !important; border: 1px solid rgba(52, 211, 153, 0.16) !important; }
+    html[data-theme="night"] #projects .project-card-footer, body.theme-night #projects .project-card-footer { border-top: 1px solid rgba(52, 211, 153, 0.16) !important; }
+    html[data-theme="night"] #projects .project-card-footer a[href^="http"]:first-child, body.theme-night #projects .project-card-footer a[href^="http"]:first-child { background-color: #151E2B !important; background-image: none !important; color: #ffffff !important; border: 1px solid #46516A !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important; height: 40px !important; width: 120px !important; min-width: 120px !important; border-radius: 8px !important; transition: all 0.2s ease-in-out !important; }
+    html[data-theme="night"] #projects .project-card-footer a[href^="http"]:first-child:hover, body.theme-night #projects .project-card-footer a[href^="http"]:first-child:hover { background-color: #1E2B3D !important; border-color: #5d6c8b !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(21, 30, 43, 0.45) !important; }
+    html[data-theme="night"] #projects .project-card-footer a[href^="http"]:first-child span.material-symbols-outlined, body.theme-night #projects .project-card-footer a[href^="http"]:first-child span.material-symbols-outlined { color: #ffffff !important; opacity: 1 !important; font-size: 15px !important; }
+    html[data-theme="night"] #projects .project-gh-btn, body.theme-night #projects .project-gh-btn { background-color: #151E2B !important; color: #ffffff !important; border: 1px solid #46516A !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important; height: 40px !important; width: 120px !important; min-width: 120px !important; border-radius: 8px !important; transition: all 0.2s ease-in-out !important; }
+    html[data-theme="night"] #projects .project-gh-btn:hover, body.theme-night #projects .project-gh-btn:hover { background-color: #1E2B3D !important; border-color: #5d6c8b !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(21, 30, 43, 0.45) !important; }
+    html[data-theme="night"] #projects .project-gh-btn svg, body.theme-night #projects .project-gh-btn svg { color: #ffffff !important; opacity: 1 !important; }
+    html[data-theme="night"] #projects .project-brief-btn { color: #5eead4 !important; }
+    html[data-theme="night"] #project-brief-view .card-in-sec-a { background-color: #0d1e26 !important; border: 1px solid rgba(52, 211, 153, 0.22) !important; color: #f1f5f9 !important; }
+    html[data-theme="night"] #project-brief-view .theme-inner { background-color: #08151c !important; border-color: rgba(52, 211, 153, 0.16) !important; }
+    html[data-theme="day"] #projects { background-color: #FAF7F0 !important; }
+    html[data-theme="day"] #projects .card-in-sec-a { background-color: #EFE8DC !important; border: 1px solid #D6CBB8 !important; box-shadow: 0 8px 24px -4px rgba(60, 50, 40, 0.08) !important; }
+    html[data-theme="day"] #projects .grid.grid-cols-3 { background-color: #FAF7F0 !important; border: 1px solid #DCD0BD !important; box-shadow: none !important; }
+    html[data-theme="day"] #projects .grid.grid-cols-3 p.font-mono { color: #5A6F62 !important; }
+    html[data-theme="day"] #projects .grid.grid-cols-3 p.font-bold { color: #1E3A2B !important; }
+    html[data-theme="day"] #projects .project-tech-pill { background-color: #FAF7F0 !important; border: 1px solid #DCD0BD !important; }
+    html[data-theme="day"] #experience a[href^="#project"] { background-color: #EFE8DC !important; border: 1px solid #D6CBB8 !important; }
+    html[data-theme="day"] #experience a[href^="#project"]:hover { background-color: #E5DEC8 !important; border-color: #2F5233 !important; }
+    html[data-theme="day"] #projects .kpi-val-green { color: #1C4830 !important; text-shadow: none !important; }
+    html[data-theme="day"] #projects .kpi-val-gold { color: #9A6A12 !important; text-shadow: none !important; }
+    html[data-theme="day"] #projects .kpi-val-teal { color: #1E5D6A !important; text-shadow: none !important; }
+    html[data-theme="day"] #projects .kpi-label { color: #5A6F62 !important; text-shadow: none !important; }
+    html[data-theme="night"] #projects .kpi-val-green, body.theme-night #projects .kpi-val-green { color: #34D399 !important; text-shadow: none !important; filter: none !important; }
+    html[data-theme="night"] #projects .kpi-val-gold, body.theme-night #projects .kpi-val-gold { color: #FBBF24 !important; text-shadow: none !important; filter: none !important; }
+    html[data-theme="night"] #projects .kpi-val-teal, body.theme-night #projects .kpi-val-teal { color: #38BDF8 !important; text-shadow: none !important; filter: none !important; }
+    html[data-theme="night"] #projects .kpi-label, body.theme-night #projects .kpi-label { color: #94A3B8 !important; text-shadow: none !important; filter: none !important; }
+  </style>
+  <style id="day-sky-project-label-override">html[data-theme="day"] #project-cards-grid .flex.flex-nowrap > span.whitespace-nowrap { color: #9A6A12 !important; }</style>
+  <style id="cp-charts-css">
+.cp-chart{--green:#2F5233;--gold:#855A0D;--subtle:#66705F;--muted:#4A5A50;--border:#DDD2BD;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;margin:1.4rem 0 1.6rem}
+html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3B5;--muted:#B3C3D1;--border:#1F3A40}
+.cp-chart{margin:1.4rem 0 1.6rem}
+.cp-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.cp-chart figcaption{font:400 .66rem var(--mono);color:var(--subtle);margin-top:.35rem}
+.cp-chart text{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+</style>
   </style>
 </head><body class="antialiased">
   <header class="fixed top-0 left-0 w-full z-50 theme-header backdrop-blur-xl border-b transition-colors">
@@ -453,157 +504,86 @@
         </div>
       </div>
     </section>    <!-- 04: SELECTED PROJECTS SECTION -->
-    <section class="py-20 px-4 sm:px-6 lg:px-12 w-full sec-color-a transition-colors" id="projects">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col gap-3 mb-12">
-          <span class="font-mono text-xs theme-gold font-bold uppercase tracking-wider">04 // Applied Folio</span>
-          <h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight">Selected Projects</h2>
-          <p class="theme-text-sub text-base max-w-2xl">Machine learning and retail analytics projects built during internships, with live dashboards, public source code, and full briefings.</p>
+    <section class="py-20 px-4 sm:px-6 lg:px-12 w-full sec-color-a transition-colors" id="projects"><div class="max-w-7xl mx-auto"><div class="flex flex-col gap-3 mb-12"><div class="flex items-center gap-2"><span class="font-mono text-xs theme-gold font-bold uppercase tracking-wider">04 // Applied Folio</span></div><h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight">Selected Projects</h2><p class="theme-text-sub text-base max-w-2xl">Machine learning and retail analytics projects built during internships, with live interactive dashboards and public source code.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full" id="project-cards-grid"><!-- PROJECT 1: SaaS Churn --><div class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all w-full" id="project-churn"><div><div class="flex flex-row items-center justify-between gap-2 mb-3.5 w-full flex-nowrap"><div class="flex items-center flex-shrink-0"><span class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold tracking-wide project-header-badge whitespace-nowrap" style="background-color: rgba(30, 68, 50, 0.85); color: rgb(110, 231, 183); border: 1px solid rgba(52, 211, 153, 0.3);">NAVIOTECH PROJECT</span></div><span class="font-['Caveat'] text-xl sm:text-2xl font-bold tracking-wide whitespace-nowrap flex-shrink-0" style="color: rgb(246, 188, 99);">Churn risk, scored</span></div><h3 class="font-['Fraunces'] text-2xl mb-2 font-normal" style="color: rgb(31, 59, 43);">SaaS Churn Prediction Engine</h3><p class="text-[14px] mb-6 leading-relaxed" style="color: rgb(74, 85, 77);">End-to-end churn project: explored account data, trained and evaluated a Gradient Boosting classifier, and shipped it as a six-tab Streamlit dashboard.</p><div class="grid grid-cols-3 gap-1.5 sm:gap-3 my-6 p-2.5 sm:p-4 rounded-xl shadow-sm w-full" style="background-color: var(--kpi-bg); border: 1px solid var(--kpi-border);"><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">F1-Score</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-green text-[#1C4830] leading-none">0.762</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">ROC-AUC</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-gold text-[#9A6A12] leading-none">0.876</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Dashboard</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-teal text-[#1E5D6A] leading-none">6 Tabs</p></div></div><figure class="viz cp-chart"><div data-viz="churn"></div><figcaption>ROC-AUC. Gradient Boosting scored 0.876 on the held-out test set; 0.50 means random guessing.</figcaption></figure><div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Gradient Boosting</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Plotly</span></div></div><div class="project-card-footer pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: rgb(234, 224, 207);"><div class="flex items-center gap-2.5"><a class="w-[120px] h-[40px] rounded-[8px] text-white text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow cursor-pointer text-center" href="https://saas-churn-prediction719.streamlit.app" rel="noopener noreferrer" style="background-color: rgb(28, 72, 48);" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a><a class="project-gh-btn w-[120px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:border-[#1C4830] flex items-center justify-center gap-1.5 cursor-pointer text-center shadow-sm" href="https://github.com/Pratham719/saas-churn-prediction" rel="noopener noreferrer" style="background-color: rgb(255, 255, 255); color: rgb(30, 46, 35); border: 1px solid rgb(220, 211, 193);" target="_blank"><svg class="w-4 h-4 flex-shrink-0 text-current" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><line x1="2" x2="22" y1="8" y2="8"></line><path d="M5.5 12l2.5 2-2.5 2"></path><line x1="11" x2="15" y1="16" y2="16"></line></svg><span>GitHub</span></a></div><button class="project-brief-btn text-xs font-mono underline hover:opacity-80 transition-colors cursor-pointer min-h-[40px] flex items-center font-semibold" onclick="openProjectBrief('churn')" style="color: rgb(46, 83, 57);" type="button">Read Briefing</button></div></div><!-- PROJECT 2: Flight Fare Intelligence --><div class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all w-full" id="project-flight"><div><div class="flex flex-row items-center justify-between gap-2 mb-3.5 w-full flex-nowrap"><div class="flex items-center flex-shrink-0"><span class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold tracking-wide project-header-badge whitespace-nowrap" style="background-color: rgba(30, 68, 50, 0.85); color: rgb(110, 231, 183); border: 1px solid rgba(52, 211, 153, 0.3);">NAVIOTECH PROJECT</span></div><span class="font-['Caveat'] text-xl sm:text-2xl font-bold tracking-wide whitespace-nowrap flex-shrink-0" style="color: rgb(246, 188, 99);">Fares, decoded</span></div><h3 class="font-['Fraunces'] text-2xl mb-2 font-normal" style="color: rgb(31, 59, 43);">Flight Fare Intelligence &amp; Hedging</h3><p class="text-[14px] mb-6 leading-relaxed" style="color: rgb(74, 85, 77);">End-to-end fare project: analysed domestic flight fares, built a HistGradientBoosting regression model, and deployed a Streamlit dashboard with a fare predictor.</p><div class="grid grid-cols-3 gap-1.5 sm:gap-3 my-6 p-2.5 sm:p-4 rounded-xl shadow-sm w-full" style="background-color: var(--kpi-bg); border: 1px solid var(--kpi-border);"><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">R² Score</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-green text-[#1C4830] leading-none">0.953</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">MAE</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-gold text-[#9A6A12] leading-none">₹2,386</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Corpus</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-teal text-[#1E5D6A] leading-none">445k</p></div></div><figure class="viz cp-chart"><div data-viz="flight"></div><figcaption>Average fare by class, as a multiple of Economy (&#8377;10,164).</figcaption></figure><div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Plotly</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">HistGradientBoosting</span></div></div><div class="project-card-footer pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: rgb(234, 224, 207);"><div class="flex items-center gap-2.5"><a class="w-[120px] h-[40px] rounded-[8px] text-white text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow cursor-pointer text-center" href="https://flight-fare-intelligence.streamlit.app" rel="noopener noreferrer" style="background-color: rgb(28, 72, 48);" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a><a class="project-gh-btn w-[120px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:border-[#1C4830] flex items-center justify-center gap-1.5 cursor-pointer text-center shadow-sm" href="https://github.com/Pratham719/flight-fare-intelligence" rel="noopener noreferrer" style="background-color: rgb(255, 255, 255); color: rgb(30, 46, 35); border: 1px solid rgb(220, 211, 193);" target="_blank"><svg class="w-4 h-4 flex-shrink-0 text-current" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><line x1="2" x2="22" y1="8" y2="8"></line><path d="M5.5 12l2.5 2-2.5 2"></path><line x1="11" x2="15" y1="16" y2="16"></line></svg><span>GitHub</span></a></div><button class="project-brief-btn text-xs font-mono underline hover:opacity-80 transition-colors cursor-pointer min-h-[40px] flex items-center font-semibold" onclick="openProjectBrief('flight')" style="color: rgb(46, 83, 57);" type="button">Read Briefing</button></div></div><!-- PROJECT 3: Nassau Candy Margin --><div class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all w-full" id="project-nassau"><div><div class="flex flex-row items-center justify-between gap-2 mb-3.5 w-full flex-nowrap"><div class="flex items-center flex-shrink-0"><span class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold tracking-wide project-header-badge whitespace-nowrap" style="background-color: rgba(30, 68, 50, 0.85); color: rgb(110, 231, 183); border: 1px solid rgba(52, 211, 153, 0.3);">UNIFIED MENTOR</span></div><span class="font-['Caveat'] text-xl sm:text-2xl font-bold tracking-wide whitespace-nowrap flex-shrink-0" style="color: rgb(246, 188, 99);">Where profit sits</span></div><h3 class="font-['Fraunces'] text-2xl mb-2 font-normal" style="color: rgb(31, 59, 43);">Nassau Candy Margin and Profitability</h3><p class="text-[14px] mb-6 leading-relaxed" style="color: rgb(74, 85, 77);">Profitability analysis in Python: calculated margins by division and product, identified where profit concentrates, and delivered the findings in an interactive Streamlit dashboard.</p><div class="grid grid-cols-3 gap-1.5 sm:gap-3 my-6 p-2.5 sm:p-4 rounded-xl shadow-sm w-full" style="background-color: var(--kpi-bg); border: 1px solid var(--kpi-border);"><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Chocolate Share</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-green text-[#1C4830] leading-none">95%+</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Top 5 SKU</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-gold text-[#9A6A12] leading-none">~95%</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Analysis</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-teal text-[#1E5D6A] leading-none">Gross Margin</p></div></div><figure class="viz cp-chart"><div data-viz="nassau"></div><figcaption>Share of gross profit by product, all 15.</figcaption></figure><div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Pandas</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Plotly</span></div></div><div class="project-card-footer pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: rgb(234, 224, 207);"><div class="flex items-center gap-2.5"><a class="w-[120px] h-[40px] rounded-[8px] text-white text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow cursor-pointer text-center" href="https://margin-performance-dashboard.streamlit.app" rel="noopener noreferrer" style="background-color: rgb(28, 72, 48);" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a><a class="project-gh-btn w-[120px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:border-[#1C4830] flex items-center justify-center gap-1.5 cursor-pointer text-center shadow-sm" href="https://github.com/Pratham719/Nassau-Candy-Analysis-v2" rel="noopener noreferrer" style="background-color: rgb(255, 255, 255); color: rgb(30, 46, 35); border: 1px solid rgb(220, 211, 193);" target="_blank"><svg class="w-4 h-4 flex-shrink-0 text-current" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><line x1="2" x2="22" y1="8" y2="8"></line><path d="M5.5 12l2.5 2-2.5 2"></path><line x1="11" x2="15" y1="16" y2="16"></line></svg><span>GitHub</span></a></div><button class="project-brief-btn text-xs font-mono underline hover:opacity-80 transition-colors cursor-pointer min-h-[40px] flex items-center font-semibold" onclick="openProjectBrief('nassau')" style="color: rgb(46, 83, 57);" type="button">Read Briefing</button></div></div><!-- PROJECT 4: Afficionado Coffee --><div class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all w-full" id="project-coffee"><div><div class="flex flex-row items-center justify-between gap-2 mb-3.5 w-full flex-nowrap"><div class="flex items-center flex-shrink-0"><span class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold tracking-wide project-header-badge whitespace-nowrap" style="background-color: rgba(30, 68, 50, 0.85); color: rgb(110, 231, 183); border: 1px solid rgba(52, 211, 153, 0.3);">UNIFIED MENTOR</span></div><span class="font-['Caveat'] text-xl sm:text-2xl font-bold tracking-wide whitespace-nowrap flex-shrink-0" style="color: rgb(246, 188, 99);">What drives revenue</span></div><h3 class="font-['Fraunces'] text-2xl mb-2 font-normal" style="color: rgb(31, 59, 43);">Afficionado Coffee Roasters</h3><p class="text-[14px] mb-6 leading-relaxed" style="color: rgb(74, 85, 77);">Retail sales analysis in Python: analysed transaction-level data, used Pareto analysis to find which products drive revenue, and deployed an interactive Streamlit dashboard.</p><div class="grid grid-cols-3 gap-1.5 sm:gap-3 my-6 p-2.5 sm:p-4 rounded-xl shadow-sm w-full" style="background-color: var(--kpi-bg); border: 1px solid var(--kpi-border);"><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Transactions</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-green text-[#1C4830] leading-none">149K+</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">80% Rev SKUs</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-gold text-[#9A6A12] leading-none">42 / 80</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Top SKU Share</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-teal text-[#1E5D6A] leading-none">Only 3%</p></div></div><figure class="viz cp-chart"><div data-viz="coffee"></div><figcaption>Cumulative revenue across 80 products, best first.</figcaption></figure><div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Pandas</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Matplotlib</span></div></div><div class="project-card-footer pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: rgb(234, 224, 207);"><div class="flex items-center gap-2.5"><a class="w-[120px] h-[40px] rounded-[8px] text-white text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow cursor-pointer text-center" href="https://coffee-revenue-dashboard-2026.streamlit.app" rel="noopener noreferrer" style="background-color: rgb(28, 72, 48);" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a><a class="project-gh-btn w-[120px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:border-[#1C4830] flex items-center justify-center gap-1.5 cursor-pointer text-center shadow-sm" href="https://github.com/Pratham719/Afficionado-coffee-roster" rel="noopener noreferrer" style="background-color: rgb(255, 255, 255); color: rgb(30, 46, 35); border: 1px solid rgb(220, 211, 193);" target="_blank"><svg class="w-4 h-4 flex-shrink-0 text-current" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><line x1="2" x2="22" y1="8" y2="8"></line><path d="M5.5 12l2.5 2-2.5 2"></path><line x1="11" x2="15" y1="16" y2="16"></line></svg><span>GitHub</span></a></div><button class="project-brief-btn text-xs font-mono underline hover:opacity-80 transition-colors cursor-pointer min-h-[40px] flex items-center font-semibold" onclick="openProjectBrief('coffee')" style="color: rgb(46, 83, 57);" type="button">Read Briefing</button></div></div></div><div class="hidden w-full transition-all duration-300 mt-2" id="project-brief-view">
+  <div class="p-6 sm:p-10 rounded-3xl card-in-sec-a border shadow-2xl relative overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-[var(--border-color)]">
+      <button class="min-h-[44px] px-4 py-2 rounded-xl theme-inner border border-[var(--border-color)] text-xs font-mono theme-green font-semibold flex items-center gap-2 hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95 shadow-sm" onclick="closeProjectBrief()" type="button">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Back to Projects</span>
+      </button>
+      <div class="flex items-center gap-2 font-mono text-xs theme-text-sub">
+        <span class="w-2 h-2 rounded-full animate-pulse" style="background-color:var(--accent-green);"></span>
+        <span>Project Case Study Brief</span>
+      </div>
+    </div>
+    <div class="mb-8" id="brief-header">
+      <div class="flex flex-wrap items-center gap-3 mb-3">
+        <span class="px-3 py-0.5 rounded-full text-xs font-mono font-semibold uppercase" id="brief-company" style="background-color:var(--btn-primary-bg);color:var(--btn-primary-text);"></span>
+        <span class="font-['Caveat'] text-2xl theme-handwritten" id="brief-category"></span>
+      </div>
+      <h3 class="font-['Fraunces'] text-3xl sm:text-4xl font-normal text-current" id="brief-title"></h3>
+    </div>
+    <div class="space-y-8">
+      <div class="p-6 rounded-2xl theme-inner border border-[var(--border-color)]">
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">target</span><span>What it does</span></h4>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <p class="text-sm sm:text-base leading-relaxed text-current max-w-2xl" id="brief-what"></p>
+          <div class="text-right shrink-0"><div class="text-2xl font-mono font-bold theme-green leading-none" id="brief-headline-val"></div><div class="text-[11px] font-mono theme-text-sub mt-1" id="brief-headline-label"></div></div>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full" id="project-cards-grid">
-          <article class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all" id="project-churn">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3.5"><span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold project-header-badge">NAVIOTECH PROJECT</span><span class="font-['Caveat'] text-xl sm:text-2xl font-bold theme-handwritten">Churn risk, scored</span></div>
-              <h3 class="font-['Fraunces'] text-2xl mb-2">SaaS Churn Prediction Engine</h3>
-              <p class="text-[14px] mb-6 leading-relaxed theme-text-sub">End-to-end churn project: explored account telemetry, trained a Gradient Boosting classifier, and shipped a six-tab Streamlit dashboard.</p>
-              <div class="grid grid-cols-3 gap-2 sm:gap-3 my-6 p-3 sm:p-4 rounded-xl" style="background-color:var(--kpi-bg);border:1px solid var(--kpi-border);">
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">F1-Score</p><p class="text-sm sm:text-xl font-bold theme-green">0.762</p></div>
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">ROC-AUC</p><p class="text-sm sm:text-xl font-bold theme-gold">0.876</p></div>
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">Dashboard</p><p class="text-sm sm:text-xl font-bold" style="color:var(--accent-sky);">6 Tabs</p></div>
-              </div>
-              <div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Gradient Boosting</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Plotly</span></div>
-            </div>
-            <div class="project-card-footer pt-4 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <a class="project-btn-live w-[112px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow" href="https://saas-churn-prediction719.streamlit.app" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a>
-                <a class="project-gh-btn w-[112px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono flex items-center justify-center gap-1.5 shadow-sm" href="https://github.com/Pratham719/saas-churn-prediction" rel="noopener noreferrer" target="_blank"><span>GitHub</span></a>
-              </div>
-              <button class="text-xs font-mono underline cursor-pointer min-h-[40px] font-semibold theme-green" onclick="openProjectBrief('churn')" type="button">Read Briefing</button>
-            </div>
-          </article>
-
-          <article class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all" id="project-flight">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3.5"><span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold project-header-badge">NAVIOTECH PROJECT</span><span class="font-['Caveat'] text-xl sm:text-2xl font-bold theme-handwritten">Fares, decoded</span></div>
-              <h3 class="font-['Fraunces'] text-2xl mb-2">Flight Fare Intelligence &amp; Hedging</h3>
-              <p class="text-[14px] mb-6 leading-relaxed theme-text-sub">Analysed 445k domestic flight fares, built a HistGradientBoosting regression model, and deployed a Streamlit fare predictor.</p>
-              <div class="grid grid-cols-3 gap-2 sm:gap-3 my-6 p-3 sm:p-4 rounded-xl" style="background-color:var(--kpi-bg);border:1px solid var(--kpi-border);">
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">R² Score</p><p class="text-sm sm:text-xl font-bold theme-green">0.953</p></div>
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">MAE</p><p class="text-sm sm:text-xl font-bold theme-gold">₹2,386</p></div>
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">Corpus</p><p class="text-sm sm:text-xl font-bold" style="color:var(--accent-sky);">445k</p></div>
-              </div>
-              <div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">HistGradientBoosting</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Plotly</span></div>
-            </div>
-            <div class="project-card-footer pt-4 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <a class="project-btn-live w-[112px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow" href="https://flight-fare-intelligence.streamlit.app" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a>
-                <a class="project-gh-btn w-[112px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono flex items-center justify-center gap-1.5 shadow-sm" href="https://github.com/Pratham719/flight-fare-intelligence" rel="noopener noreferrer" target="_blank"><span>GitHub</span></a>
-              </div>
-              <button class="text-xs font-mono underline cursor-pointer min-h-[40px] font-semibold theme-green" onclick="openProjectBrief('flight')" type="button">Read Briefing</button>
-            </div>
-          </article>
-
-          <article class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all" id="project-nassau">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3.5"><span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold project-header-badge">UNIFIED MENTOR</span><span class="font-['Caveat'] text-xl sm:text-2xl font-bold theme-handwritten">Where profit sits</span></div>
-              <h3 class="font-['Fraunces'] text-2xl mb-2">Nassau Candy Margin &amp; Profitability</h3>
-              <p class="text-[14px] mb-6 leading-relaxed theme-text-sub">Calculated margins by division and SKU in Python, uncovered profit concentration, and delivered an interactive Streamlit dashboard.</p>
-              <div class="grid grid-cols-3 gap-2 sm:gap-3 my-6 p-3 sm:p-4 rounded-xl" style="background-color:var(--kpi-bg);border:1px solid var(--kpi-border);">
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">Chocolate</p><p class="text-sm sm:text-xl font-bold theme-green">95%+</p></div>
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">Top 5 SKUs</p><p class="text-sm sm:text-xl font-bold theme-gold">~80%</p></div>
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">Focus</p><p class="text-sm sm:text-xl font-bold" style="color:var(--accent-sky);">Gross Margin</p></div>
-              </div>
-              <div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Pandas</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Plotly</span></div>
-            </div>
-            <div class="project-card-footer pt-4 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <a class="project-btn-live w-[112px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow" href="https://margin-performance-dashboard.streamlit.app" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a>
-                <a class="project-gh-btn w-[112px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono flex items-center justify-center gap-1.5 shadow-sm" href="https://github.com/Pratham719/Nassau-Candy-Analysis-v2" rel="noopener noreferrer" target="_blank"><span>GitHub</span></a>
-              </div>
-              <button class="text-xs font-mono underline cursor-pointer min-h-[40px] font-semibold theme-green" onclick="openProjectBrief('nassau')" type="button">Read Briefing</button>
-            </div>
-          </article>
-
-          <article class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all" id="project-coffee">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3.5"><span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold project-header-badge">UNIFIED MENTOR</span><span class="font-['Caveat'] text-xl sm:text-2xl font-bold theme-handwritten">What drives revenue</span></div>
-              <h3 class="font-['Fraunces'] text-2xl mb-2">Afficionado Coffee Roasters</h3>
-              <p class="text-[14px] mb-6 leading-relaxed theme-text-sub">Analysed 149k+ POS transactions, used Pareto curves to pinpoint revenue drivers, and deployed an interactive Streamlit dashboard.</p>
-              <div class="grid grid-cols-3 gap-2 sm:gap-3 my-6 p-3 sm:p-4 rounded-xl" style="background-color:var(--kpi-bg);border:1px solid var(--kpi-border);">
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">Transactions</p><p class="text-sm sm:text-xl font-bold theme-green">149K+</p></div>
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">80% Rev SKUs</p><p class="text-sm sm:text-xl font-bold theme-gold">42 / 80</p></div>
-                <div><p class="font-mono text-[10px] sm:text-xs theme-text-sub mb-1">Top SKU</p><p class="text-sm sm:text-xl font-bold" style="color:var(--accent-sky);">Only 3%</p></div>
-              </div>
-              <div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Pandas</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono">Matplotlib</span></div>
-            </div>
-            <div class="project-card-footer pt-4 border-t border-[var(--border-color)] flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <a class="project-btn-live w-[112px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow" href="https://coffee-revenue-dashboard-2026.streamlit.app" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a>
-                <a class="project-gh-btn w-[112px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono flex items-center justify-center gap-1.5 shadow-sm" href="https://github.com/Pratham719/Afficionado-coffee-roster" rel="noopener noreferrer" target="_blank"><span>GitHub</span></a>
-              </div>
-              <button class="text-xs font-mono underline cursor-pointer min-h-[40px] font-semibold theme-green" onclick="openProjectBrief('coffee')" type="button">Read Briefing</button>
-            </div>
-          </article>
-        </div>        <!-- Case Study Briefing Detail View -->
-        <div class="hidden w-full transition-all duration-300 mt-2" id="project-brief-view">
-          <div class="p-6 sm:p-10 rounded-3xl card-in-sec-a border shadow-2xl relative overflow-hidden">
-            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-[var(--border-color)]">
-              <button class="min-h-[40px] px-4 py-2 rounded-xl theme-inner border border-[var(--border-color)] text-xs font-mono theme-green font-semibold flex items-center gap-2 hover:border-[var(--accent-green)] cursor-pointer shadow-sm" onclick="closeProjectBrief()" type="button">
-                <span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Back to Projects (Esc)</span>
-              </button>
-              <div class="flex items-center gap-2">
-                <button class="px-3 py-1.5 rounded-lg theme-inner border border-[var(--border-color)] text-xs font-mono hover:border-[var(--accent-gold)] cursor-pointer" onclick="cycleProjectBrief(-1)" type="button">← Prev</button>
-                <button class="px-3 py-1.5 rounded-lg theme-inner border border-[var(--border-color)] text-xs font-mono hover:border-[var(--accent-gold)] cursor-pointer" onclick="cycleProjectBrief(1)" type="button">Next →</button>
-              </div>
-            </div>
-            <div class="mb-8">
-              <div class="flex flex-wrap items-center gap-3 mb-3">
-                <span class="px-3 py-0.5 rounded-full text-xs font-mono font-semibold uppercase" id="brief-company" style="background-color:var(--btn-primary-bg);color:var(--btn-primary-text);"></span>
-                <span class="font-['Caveat'] text-2xl theme-handwritten" id="brief-category"></span>
-              </div>
-              <h3 class="font-['Fraunces'] text-3xl sm:text-4xl font-normal mb-3" id="brief-title"></h3>
-              <p class="text-sm sm:text-base theme-text-sub max-w-3xl leading-relaxed" id="brief-summary"></p>
-            </div>
-            <div class="space-y-8">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="p-6 rounded-2xl theme-inner border border-[var(--border-color)]"><h4 class="font-mono text-xs font-bold uppercase theme-gold mb-2">Objective</h4><p class="text-sm leading-relaxed" id="brief-objective"></p></div>
-                <div class="p-6 rounded-2xl theme-inner border border-[var(--border-color)]"><h4 class="font-mono text-xs font-bold uppercase theme-green mb-2">Dataset Overview</h4><p class="text-sm leading-relaxed" id="brief-dataset"></p></div>
-              </div>
-              <div><h4 class="font-mono text-xs font-bold uppercase theme-gold mb-3">Tools &amp; Stack</h4><div class="flex flex-wrap gap-2" id="brief-tools"></div></div>
-              <div>
-                <h4 class="font-mono text-xs font-bold uppercase theme-green mb-4">Approach &amp; Pipeline</h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-gold mb-1">1. Data Audit</div><p class="text-xs sm:text-sm theme-text-sub" id="brief-step-1"></p></div>
-                  <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-gold mb-1">2. Feature Engineering</div><p class="text-xs sm:text-sm theme-text-sub" id="brief-step-2"></p></div>
-                  <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-green mb-1">3. Modeling &amp; Eval</div><p class="text-xs sm:text-sm theme-text-sub" id="brief-step-3"></p></div>
-                  <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-green mb-1">4. Deployment</div><p class="text-xs sm:text-sm theme-text-sub" id="brief-step-4"></p></div>
-                </div>
-              </div>
-              <div>
-                <h4 class="font-mono text-xs font-bold uppercase theme-gold mb-4">Key Findings</h4>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                  <div class="p-5 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-xs font-mono theme-text-sub mb-1" id="brief-metric-label-1"></div><div class="text-2xl font-mono font-bold theme-green mb-1" id="brief-metric-val-1"></div><p class="text-xs theme-text-sub" id="brief-metric-exp-1"></p></div>
-                  <div class="p-5 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-xs font-mono theme-text-sub mb-1" id="brief-metric-label-2"></div><div class="text-2xl font-mono font-bold theme-gold mb-1" id="brief-metric-val-2"></div><p class="text-xs theme-text-sub" id="brief-metric-exp-2"></p></div>
-                </div>
-                <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)] space-y-2 text-xs sm:text-sm theme-text-sub">
-                  <p><span class="theme-green font-bold">✦</span> <span id="brief-summary-callout-1"></span></p>
-                  <p><span class="theme-gold font-bold">✦</span> <span id="brief-summary-callout-2"></span></p>
-                </div>
-              </div>
-              <div class="p-6 rounded-2xl theme-inner border border-[var(--border-color)]">
-                <h4 class="font-mono text-xs font-bold uppercase theme-green mb-3">My Contribution</h4>
-                <ul class="space-y-2 text-xs sm:text-sm theme-text-sub list-disc pl-5">
-                  <li id="brief-contrib-1"></li><li id="brief-contrib-2"></li><li id="brief-contrib-3"></li>
-                </ul>
-              </div>
-              <div class="flex flex-wrap items-center gap-4 pt-2">
-                <a class="min-h-[44px] px-6 py-3 rounded-xl text-xs font-mono hover:opacity-90 flex items-center gap-2 shadow font-semibold" href="#" id="brief-link-live" rel="noopener noreferrer" style="background-color:var(--btn-primary-bg);color:var(--btn-primary-text);" target="_blank"><span class="material-symbols-outlined text-[16px]">visibility</span><span>Live Demo</span></a>
-                <a class="min-h-[44px] px-6 py-3 rounded-xl theme-inner text-xs font-mono hover:border-[var(--accent-green)] border border-[var(--border-color)] flex items-center gap-2 font-medium" href="#" id="brief-link-source" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">code</span><span>GitHub Source</span></a>
-              </div>
-            </div>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">database</span><span>The data</span></h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Source</div><p class="text-sm leading-relaxed text-current" id="brief-data-source"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Rows</div><p class="text-sm leading-relaxed text-current" id="brief-data-rows"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Columns</div><p class="text-sm leading-relaxed text-current" id="brief-data-cols"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Target</div><p class="text-sm leading-relaxed text-current" id="brief-data-target"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)] sm:col-span-2"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">What was messy</div><p class="text-sm leading-relaxed text-current" id="brief-data-messy"></p></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">route</span><span>How it was built</span></h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-gold mb-1.5">Step 1</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-1"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-gold mb-1.5">Step 2</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-2"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-green mb-1.5">Step 3</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-3"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-green mb-1.5">Step 4</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-4"></p></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">insights</span><span>What came out</span></h4>
+        <div class="p-5 rounded-xl theme-inner border border-[var(--border-color)]">
+          <div class="text-xs font-mono theme-text-sub mb-1" id="brief-result-label"></div>
+          <div class="text-2xl font-mono font-bold theme-green mb-1" id="brief-result-val"></div>
+          <p class="text-xs theme-text-sub leading-relaxed" id="brief-result-exp"></p>
+          <p class="text-xs font-mono theme-text-sub mt-3" id="brief-result-2"></p>
+          <div class="space-y-2 text-xs sm:text-sm theme-text-sub border-t border-[var(--border-color)] pt-4 mt-4">
+            <p class="flex items-start gap-2"><span class="material-symbols-outlined text-[15px] theme-green shrink-0 mt-[2px]">trending_up</span><span id="brief-note-1"></span></p>
+            <p class="flex items-start gap-2"><span class="material-symbols-outlined text-[15px] theme-gold shrink-0 mt-[2px]">trending_up</span><span id="brief-note-2"></span></p>
           </div>
         </div>
       </div>
+      <div class="p-6 rounded-2xl theme-inner border border-[var(--border-color)]">
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">school</span><span>What I learnt</span></h4>
+        <p class="text-sm leading-relaxed text-current" id="brief-learnt"></p>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">layers</span><span>Stack</span></h4>
+        <div class="flex flex-wrap gap-2" id="brief-tools"></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 pt-2" id="brief-links">
+        <a class="min-h-[44px] px-6 py-3 rounded-xl text-xs font-mono hover:opacity-90 flex items-center gap-2 shadow font-medium cursor-pointer" href="#" id="brief-link-live" rel="noopener noreferrer" target="_blank" style="background-color:var(--btn-primary-bg);color:var(--btn-primary-text);"><span class="material-symbols-outlined text-[16px]">visibility</span><span>Live Demo Application</span></a>
+        <a class="min-h-[44px] px-6 py-3 rounded-xl theme-inner text-xs font-mono hover:border-[var(--accent-green)] border border-[var(--border-color)] flex items-center gap-2 text-current cursor-pointer font-medium" href="#" id="brief-link-source" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">code</span><span>GitHub Source Code</span></a>
+      </div>
+    </div>
+    <div class="pt-8 mt-10 border-t border-[var(--border-color)] flex items-center justify-between">
+      <button class="min-h-[44px] px-5 py-2.5 rounded-xl theme-inner border border-[var(--border-color)] text-xs font-mono theme-green font-semibold flex items-center gap-2 hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95 shadow-sm" onclick="closeProjectBrief()" type="button">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Back to Projects</span>
+      </button>
+      <span class="text-xs font-mono theme-text-sub font-medium">Pratham Rangoonwala · Applied Folio</span>
+    </div>
+  </div>
+</div>
+</div>
     </section>    <!-- 05: EXPERIENCE & EDUCATION SECTION -->
     <section class="py-20 px-6 lg:px-12 w-full sec-color-b transition-colors" id="experience">
       <div class="max-w-7xl mx-auto">
@@ -993,107 +973,167 @@
         el.classList.add('project-spotlight');
       };
 
-      const order = ['churn', 'flight', 'nassau', 'coffee'];
-      let activeId = null, prevScroll = 0;
-      const briefs = {
+      const projectBriefData = {
         churn: {
           title: 'SaaS Churn Prediction Engine', company: 'Naviotech Project', category: 'Streamlit & ML',
-          summary: 'Customer retention model over 500 B2B enterprise accounts (110 churn events), shipped in a 6-tab Streamlit dashboard.',
-          objective: 'Anticipate B2B contract cancellations ahead of renewals to trigger proactive account interventions.',
-          dataset: '500 enterprise accounts with 24 behavioral & contract features including seat utilization, active days, and support tickets.',
+          what: 'Scores B2B SaaS accounts for churn risk ahead of renewal, and puts the risk in a six-tab Streamlit dashboard.',
+          headline: ['0.762', 'balanced F1-score'],
+          data: {
+            source: 'Five linked SaaS tables from the Naviotech internship project.',
+            rows: '500 enterprise accounts, one row each, 110 of them churned.',
+            cols: '24 behavioral and contract attributes: license utilization, seat allocation, active days, payment cadence, support tickets.',
+            target: 'Churn, meaning whether the account cancels at renewal.',
+            messy: 'Missing telemetry and heavy class skew, 110 churn events in 500 accounts.'
+          },
+          steps: [
+            'Audited missing telemetry and addressed skew across contractual tiers with stratified sampling.',
+            'Built rolling 90-day engagement degradation metrics and seat allocation versus actual logins.',
+            'Tuned Gradient Boosting to prioritise recall on churn events over the majority renewal class.',
+            'Packaged the inference pipeline into a six-tab Streamlit app with live threshold controls.'
+          ],
+          result: { label: 'ROC-AUC on the held-out test set', val: '0.876', exp: 'Scored once on 100 unseen accounts, 22 of them churned.' },
+          result2: 'Accuracy 0.900, precision 0.800, recall 0.727, F1 0.762.',
+          notes: [
+            'Average MRR, auto-renew count and tenure months were the top three features by importance.',
+            'License utilization cliffs within 60 days of renewal were the strongest early churn signal.'
+          ],
+          learnt: 'The dataset decides the answer. A leaked label or 40 percent churn makes a model look clever and teach nothing.',
           tools: ['Python 3.11', 'Gradient Boosting', 'Scikit-Learn', 'Plotly', 'Streamlit'],
-          steps: ['Audited telemetry and handled class skew via stratified splits.', 'Engineered 90-day engagement drop ratios.', 'Tuned Gradient Boosting prioritizing recall and F1.', 'Deployed 6-tab Streamlit app with live threshold controls.'],
-          m1: ['Balanced F1-Score', '0.762', 'Harmonic mean of precision and high-recall sensitivity.'],
-          m2: ['ROC-AUC Score', '0.876', 'Strong separation between retained and churned accounts.'],
-          c1: 'License utilization cliffs within 60 days of renewal were the strongest early churn signal.',
-          c2: 'Gives retention reps calibrated risk tiers rather than raw black-box probabilities.',
-          contribs: ['Built the end-to-end preprocessing and model evaluation pipeline.', 'Created interactive driver explanations for account managers.', 'Deployed live Streamlit risk simulator.'],
-          live: 'https://saas-churn-prediction719.streamlit.app', src: 'https://github.com/Pratham719/saas-churn-prediction'
+          liveUrl: 'https://saas-churn-prediction719.streamlit.app', sourceUrl: 'https://github.com/Pratham719/saas-churn-prediction'
         },
         flight: {
           title: 'Flight Fare Intelligence & Hedging', company: 'Naviotech Project', category: 'Streamlit & ML',
-          summary: 'Regression pipeline on 445k+ domestic flight records using HistGradientBoostingRegressor.',
-          objective: 'Forecast fluctuating airfares across routes to support smarter booking timing.',
-          dataset: '445,000+ flight records with origin/destination, days left, stops, airline, and cabin class.',
+          what: 'Predicts Indian domestic airfares from route, cabin and booking lead time, and shows what booking late actually costs.',
+          headline: ['0.953', 'R² on the fare model'],
+          data: {
+            source: 'Domestic fare quotes from the Naviotech internship project.',
+            rows: '445,366 fare quotes, one row each.',
+            cols: 'Origin, destination, days left, stops, airline, cabin class.',
+            target: 'Fare in rupees.',
+            messy: 'Duplicate logs, and the same flight repeated across many dates, which flatters a random split.'
+          },
+          steps: [
+            'Cleaned 445k records, validated timestamps and removed duplicate logs.',
+            'Engineered lead-time bins, route-airline features and departure-hour signals.',
+            'Trained HistGradientBoostingRegressor on log fare with a 3-fold randomized search.',
+            'Shipped a Streamlit fare predictor with a booking-window explorer.'
+          ],
+          result: { label: 'Mean absolute error', val: '₹2,386', exp: 'On a random 80/20 split, 89,074 held-out flights.' },
+          result2: 'R² 0.953 on the random split, 0.909 when whole flights are held out.',
+          notes: [
+            'Economy fares run 49% higher inside the final 3 days than 22+ days out, ₹13,461 against ₹9,054.',
+            'On flights the model has not seen, 44% of estimates land within 10% of the listed fare.'
+          ],
+          learnt: 'The last three days run about 49 percent above the three-week price, so it is two problems, not one.',
           tools: ['Python', 'HistGradientBoosting', 'Pandas', 'Plotly', 'Streamlit'],
-          steps: ['Cleaned 445k records and removed duplicate logs.', 'Engineered lead-time bins and route-airline features.', 'Trained HistGradientBoostingRegressor for non-linear fare curves.', 'Shipped Streamlit predictor with booking-window explorer.'],
-          m1: ['Explained Variance R²', '0.953', 'High statistical fit across route seasonality and lead time.'],
-          m2: ['Mean Absolute Error', '₹2,386', 'Tight error across economy, premium, and business cabins.'],
-          c1: 'Economy fares surge ~49% inside the final 3 days before departure vs. 22+ days out.',
-          c2: 'Early-morning and late-night departures showed lower price volatility.',
-          contribs: ['Engineered categorical and lead-time encoding for 445k rows.', 'Benchmarked tree ensembles for fast inference.', 'Built Plotly fare curves and residual diagnostics.'],
-          live: 'https://flight-fare-intelligence.streamlit.app', src: 'https://github.com/Pratham719/flight-fare-intelligence'
+          liveUrl: 'https://flight-fare-intelligence.streamlit.app', sourceUrl: 'https://github.com/Pratham719/flight-fare-intelligence'
         },
         nassau: {
           title: 'Nassau Candy Margin & Profitability', company: 'Unified Mentor', category: 'Retail Analytics',
-          summary: 'Profit attribution uncovering extreme portfolio skew: chocolate drives 95%+ profit and top 5 SKUs generate ~80%.',
-          objective: 'Identify SKU margin concentration and low-yield inventory tying up working capital.',
-          dataset: 'Wholesale & retail logs covering divisions, unit costs, discounts, and gross margins.',
+          what: 'Attributes gross profit down to SKU and division, so the business can see where the margin actually sits.',
+          headline: ['95%+', 'of profit from chocolate'],
+          data: {
+            source: 'Wholesale and retail distributor logs from the Unified Mentor internship.',
+            rows: '10,194 order lines from 8,549 orders in 2025.',
+            cols: '18 columns: division, product, units, sales, cost, gross profit, order and ship dates.',
+            target: 'Gross profit per SKU.',
+            messy: 'Invoice margins had to be reconciled against nominal list prices before any product could be ranked.'
+          },
+          steps: [
+            'Audited the multi-sheet distributor data and reconciled invoice margins against list prices.',
+            'Calculated unit contribution margins and volume velocity per SKU.',
+            'Applied Pareto analysis to split tier-1 drivers from the long tail.',
+            'Delivered an interactive executive margin dashboard in Streamlit.'
+          ],
+          result: { label: 'Chocolate share of gross profit', val: '95%+', exp: 'One of three divisions carries almost all of the profit.' },
+          result2: 'Top 5 SKUs ≈ 95% of gross profit; the largest single SKU alone carries about 21%.',
+          notes: [
+            'All five top SKUs are Wonka Bar lines; the other ten products share the remaining 5%.',
+            'Non-chocolate novelty lines carried volume with thin unit margins.'
+          ],
+          learnt: 'The biggest seller by revenue is not the biggest earner. Revenue counts what comes in, margin counts what is left after cost and discount, and the two rank products differently.',
           tools: ['Python', 'Pandas', 'NumPy', 'Plotly', 'Streamlit'],
-          steps: ['Reconciled invoice margins against nominal list prices.', 'Calculated unit contribution margins by SKU.', 'Applied Pareto (80/20) ranking across inventory.', 'Delivered executive Streamlit margin dashboard.'],
-          m1: ['Chocolate Profit Share', '95%+', 'Dominant margin contribution across divisions.'],
-          m2: ['Pareto Concentration', 'Top 5 ≈ 80%', 'Five core SKUs drive nearly four-fifths of total profit.'],
-          c1: 'Non-chocolate novelty lines carried volume friction with thin unit margins.',
-          c2: 'Recommended shifting inventory capital toward top-performing chocolate packs.',
-          contribs: ['Converted raw multi-sheet logs into clean Pandas pipelines.', 'Built interactive Pareto and margin scatter plots.', 'Presented merchandising recommendations.'],
-          live: 'https://margin-performance-dashboard.streamlit.app', src: 'https://github.com/Pratham719/Nassau-Candy-Analysis-v2'
+          liveUrl: 'https://margin-performance-dashboard.streamlit.app', sourceUrl: 'https://github.com/Pratham719/Nassau-Candy-Analysis-v2'
         },
         coffee: {
           title: 'Afficionado Coffee Roasters Telemetry', company: 'Unified Mentor', category: 'Retail Analytics',
-          summary: 'POS audit of 149k+ transactions across 80 menu items revealing 42 SKUs drive 80% of revenue.',
-          objective: 'Analyze store transaction logs to map revenue concentration and peak operational windows.',
-          dataset: '149,000+ POS rows tracking items, categories, quantities, timestamps, and store IDs.',
+          what: 'Audits store POS transactions to show which menu items carry the revenue and which ones only take up shelf space.',
+          headline: ['42 / 80', 'SKUs make 80% of revenue'],
+          data: {
+            source: 'Store POS transaction logs from the Unified Mentor internship.',
+            rows: '149,000+ POS rows.',
+            cols: 'Item, category, quantity, timestamp, store ID.',
+            target: 'Revenue contribution per SKU.',
+            messy: 'Timestamps were inconsistent across stores, and the ledger needed checking for anomalies and missing prices.'
+          },
+          steps: [
+            'Parsed the transaction logs and standardised timestamp formats across stores.',
+            'Segmented hourly demand to isolate the morning peak.',
+            'Built cumulative Pareto revenue curves across all 80 menu items.',
+            'Deployed a four-tab Streamlit dashboard for store managers.'
+          ],
+          result: { label: 'SKUs that make 80% of revenue', val: '42 / 80', exp: 'A flat curve, not a classic 80/20: 52.5% of the menu carries 80% of revenue.' },
+          result2: 'Top item holds only 3.03% of revenue. 214,470 units sold at ₹3.26 average revenue per unit.',
+          notes: [
+            'Coffee is 38.6% of revenue and tea 28.1%; the long tail of smaller categories takes the last 5.4%.',
+            'Sales peak at 10:00 and bottom out at 20:00, which points at staffing and inventory timing.'
+          ],
+          learnt: 'A few items make most of the money. The top sellers by units are usually the cheapest ones, so the menu\'s real weight sits in a handful of SKUs.',
           tools: ['Python', 'Pandas', 'Streamlit', 'Matplotlib', 'Seaborn'],
-          steps: ['Standardized 149k+ POS timestamps across stores.', 'Segmented hourly demand to isolate morning peaks.', 'Built cumulative Pareto revenue curves across 80 SKUs.', 'Deployed 4-tab Streamlit store dashboard.'],
-          m1: ['Audited Transactions', '149K+', 'Full POS ledger checked for anomalies and missing prices.'],
-          m2: ['80% Revenue SKUs', '42 / 80', 'Broad menu spread; top #1 SKU holds only ~3% share.'],
-          c1: 'Revenue is evenly spread across 42 core items rather than dominated by one hero SKU.',
-          c2: 'Morning rush pairing bundles lift average ticket size efficiently.',
-          contribs: ['Built time-series store throughput aggregations.', 'Plotted Pareto curves in Matplotlib & Streamlit.', 'Documented EDA findings on GitHub.'],
-          live: 'https://coffee-revenue-dashboard-2026.streamlit.app', src: 'https://github.com/Pratham719/Afficionado-coffee-roster'
+          liveUrl: 'https://coffee-revenue-dashboard-2026.streamlit.app', sourceUrl: 'https://github.com/Pratham719/Afficionado-coffee-roster'
         }
       };
 
+      let activeId = null, prevScroll = 0;
+
       window.openProjectBrief = function (id) {
-        const d = briefs[id]; if (!d) return;
+        const d = projectBriefData[id]; if (!d) return;
         if (!activeId) prevScroll = window.scrollY;
         activeId = id;
         document.getElementById('brief-title').textContent = d.title;
         document.getElementById('brief-company').textContent = d.company;
         document.getElementById('brief-category').textContent = d.category;
-        document.getElementById('brief-summary').textContent = d.summary;
-        document.getElementById('brief-objective').textContent = d.objective;
-        document.getElementById('brief-dataset').textContent = d.dataset;
-        document.getElementById('brief-tools').innerHTML = d.tools.map((t, i) => `<span class="px-3 py-1 rounded-lg theme-inner border border-[var(--border-color)] text-xs font-mono ${i%2===0?'theme-green':'theme-gold'}">${t}</span>`).join('');
+        document.getElementById('brief-what').textContent = d.what;
+        document.getElementById('brief-headline-val').textContent = d.headline[0];
+        document.getElementById('brief-headline-label').textContent = d.headline[1];
+        ['source', 'rows', 'cols', 'target', 'messy'].forEach(k => document.getElementById('brief-data-' + k).textContent = d.data[k]);
         d.steps.forEach((s, i) => document.getElementById('brief-step-' + (i + 1)).textContent = s);
-        ['label', 'val', 'exp'].forEach((k, idx) => {
-          document.getElementById('brief-metric-' + k + '-1').textContent = d.m1[idx];
-          document.getElementById('brief-metric-' + k + '-2').textContent = d.m2[idx];
-        });
-        document.getElementById('brief-summary-callout-1').textContent = d.c1;
-        document.getElementById('brief-summary-callout-2').textContent = d.c2;
-        d.contribs.forEach((c, i) => document.getElementById('brief-contrib-' + (i + 1)).textContent = c);
-        document.getElementById('brief-link-live').href = d.live;
-        document.getElementById('brief-link-source').href = d.src;
-        document.getElementById('project-cards-grid').classList.add('hidden');
-        const v = document.getElementById('project-brief-view');
-        v.classList.remove('hidden');
-        v.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
-
-      window.cycleProjectBrief = function (dir) {
-        if (!activeId) return;
-        openProjectBrief(order[(order.indexOf(activeId) + dir + order.length) % order.length]);
+        document.getElementById('brief-result-label').textContent = d.result.label;
+        document.getElementById('brief-result-val').textContent = d.result.val;
+        document.getElementById('brief-result-exp').textContent = d.result.exp;
+        document.getElementById('brief-result-2').textContent = d.result2;
+        document.getElementById('brief-note-1').textContent = d.notes[0];
+        document.getElementById('brief-note-2').textContent = d.notes[1];
+        document.getElementById('brief-learnt').textContent = d.learnt;
+        document.getElementById('brief-tools').innerHTML = d.tools.map((t, i) => `<span class="px-3 py-1 rounded-lg theme-inner border border-[var(--border-color)] text-xs font-mono font-medium ${i % 2 === 0 ? 'theme-green' : 'theme-gold'}">${t}</span>`).join('');
+        document.getElementById('brief-link-live').href = d.liveUrl;
+        document.getElementById('brief-link-source').href = d.sourceUrl;
+        const grid = document.getElementById('project-cards-grid');
+        const view = document.getElementById('project-brief-view');
+        if (grid && view) {
+          grid.classList.add('hidden');
+          view.classList.remove('hidden');
+          view.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       };
 
       window.closeProjectBrief = function (skip) {
+        const grid = document.getElementById('project-cards-grid');
+        const view = document.getElementById('project-brief-view');
+        const wasOpen = activeId !== null;
         activeId = null;
-        document.getElementById('project-brief-view')?.classList.add('hidden');
-        document.getElementById('project-cards-grid')?.classList.remove('hidden');
-        if (!skip) prevScroll > 0 ? window.scrollTo({ top: prevScroll, behavior: 'smooth' }) : document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+        if (grid && view) {
+          view.classList.add('hidden');
+          grid.classList.remove('hidden');
+        }
+        if (!skip && wasOpen) {
+          if (prevScroll > 0) window.scrollTo({ top: prevScroll, behavior: 'smooth' });
+          else document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+        }
       };
 
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && activeId) closeProjectBrief(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && activeId) window.closeProjectBrief(); });
+
     })();
   </script>  <script>
     (function () {
@@ -1596,5 +1636,49 @@
       window.addEventListener('resize', () => { clearTimeout(rTimer); rTimer = setTimeout(window.redrawAllLabs, 120); }, { passive: true });
     })();
   </script>
+<script id="cp-charts-js">
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var DATA={"coffee":[["Sustainably Grown Organic Lg",21152],["Dark chocolate Lg",21006],["Latte Rg",19112],["Cappuccino Lg",17642],["Morning Sunrise Chai Lg",17384],["Latte",17258],["Jamaican Coffee River Lg",16481],["Sustainably Grown Organic Rg",16234],["Cappuccino",15998],["Brazilian Lg",15110],["Ethiopia Lg",14794],["Dark chocolate Rg",14024],["Spicy Eye Opener Chai Lg",13652],["Ethiopia Rg",13179],["Brazilian Rg",13155],["Peppermint Lg",13050],["English Breakfast Lg",12927],["Earl Grey Lg",12735],["Serenity Green Tea Lg",12660],["Columbian Medium Roast Lg",12585],["Traditional Blend Chai Lg",12522],["Espresso shot",12495],["Jamaican Coffee River Rg",12456],["Lemon Grass Lg",12267],["Our Old Time Diner Blend Lg",11991],["Earl Grey Rg",11770],["Civet Cat",11700],["Chocolate Croissant",11626],["Morning Sunrise Chai Rg",11608],["Peppermint Rg",11410],["Columbian Medium Roast Rg",11368],["Traditional Blend Chai Rg",11280],["Serenity Green Tea Rg",11192],["Our Old Time Diner Blend Rg",11025],["Lemon Grass Rg",10812],["Spicy Eye Opener Chai Rg",10636],["English Breakfast Rg",10500],["Jamaican Coffee River Sm",9844],["Ethiopia Sm",9753],["Brazilian Sm",9482],["Our Old Time Diner Blend Sm",8968],["Scottish Cream Scone ",8949],["Ouro Brasileiro shot",8902],["Columbian Medium Roast Sm",8356],["Ginger Scone",8012],["Jumbo Savory Scone",7627],["Almond Croissant",7168],["Croissant",6862],["Cranberry Scone",6818],["Chocolate Chip Biscotti",6749],["Hazelnut Biscotti",6608],["Ginger Biscotti",6437],["I Need My Bean! T-shirt",6163],["Oatmeal Scone",5460],["Organic Decaf Blend",4658],["Ethiopia",4578],["I Need My Bean! Latte cup",4509],["Brazilian - Organic",3852],["Our Old Time Diner Blend",3294],["Primo Espresso Roast",3068],["I Need My Bean! Diner mug",2935],["Jamacian Coffee River",2884],["Espresso Roast",2493],["Sugar Free Vanilla syrup",2324],["Columbian Medium Roast",2220],["Chocolate syrup",2126],["Carmel syrup",2061],["Chili Mayan",1973],["Hazelnut syrup",1898],["Sustainably Grown Organic",1680],["Morning Sunrise Chai",1596],["Serenity Green Tea",1471],["English Breakfast",1441],["Traditional Blend Chai",1369],["Peppermint",1369],["Lemon Grass",1360],["Guatemalan Sustainably Grown",1340],["Spicy Eye Opener Chai",1336],["Earl Grey",1271],["Dark chocolate",755]],"nassau":[["wonka bar -scrumdiddlyumptious",19357.5],["wonka bar - triple dazzle caramel",18610.2],["wonka bar - milk chocolate",17443.37],["wonka bar - nutty crunch surprise",16819.95],["wonka bar - fudge mallows",16593.6],["lickable wallpaper",3930.0],["wonka gum",310.7],["everlasting gobstopper",104.0],["kazookles",92.75],["hair toffee",59.5],["fizzy lifting drinks",47.25],["laffy taffy",33.48],["sweetarts",28.7],["nerds",7.0],["fun dip",4.8]]};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function vizW(k){return Math.max(240,Math.round($('[data-viz='+k+']').clientWidth)||400)}
+function bars(k,items,max,label){
+  var h=items.length*24,W=vizW(k),run=W-118-52;
+  return '<svg viewBox="0 0 '+W+' '+h+'" role="img" aria-label="'+label+'">'+items.map(function(d,i){
+    var y=i*24,w=Math.max(2,d[1]/max*run);
+    return '<text x="0" y="'+(y+15)+'">'+d[0]+'</text><rect x="118" y="'+(y+5)+'" width="'+w+'" height="13" rx="4" style="fill:var('+d[3]+')"/><text x="'+(124+w)+'" y="'+(y+15)+'">'+d[2]+'</text>';
+  }).join('')+'</svg>';
+}
+function drawViz(){
+$('[data-viz=churn]').innerHTML=bars('churn',[['Gradient Boosting',.876,'0.876','--green'],['Logistic baseline',.686,'0.686','--gold'],['Random guess',.5,'0.50','--border']],1,'ROC-AUC: Gradient Boosting 0.876 on the held-out test set, logistic baseline 0.686 on validation, random guess 0.50');
+$('[data-viz=flight]').innerHTML=bars('flight',[['Economy',1,'1.0×','--green'],['Premium Econ.',1.6,'1.6×','--green'],['Business',5.1,'5.1×','--gold'],['First',6,'6.0×','--gold']],6,'Average fare: Premium Economy 1.6 times Economy, Business 5.1 times, First 6 times');
+(function(){
+  var d=DATA.nassau, top=d.slice(0,5), other=d.slice(5).reduce(function(a,x){return a+x[1]},0);
+  var items=top.concat([['Other',other]]);
+  var total=d.reduce(function(a,x){return a+x[1]},0), m=items[0][1], topSum=top.reduce(function(a,x){return a+x[1]},0);
+  var pct=function(v){return Math.round(v/total*100)};
+  var W=vizW('nassau'), step=W/6, bw=step*.72;
+  $('[data-viz=nassau]').innerHTML='<svg viewBox="0 0 '+W+' 104" role="img" aria-label="Five Wonka bars and one Other bar: the five hold '+pct(topSum)+' percent of gross profit, the other ten products '+pct(other)+' percent">'+
+    items.map(function(x,i){
+      var h=Math.max(2,x[1]/m*70);
+      return '<rect x="'+(i*step)+'" y="'+(78-h)+'" width="'+bw+'" height="'+h+'" rx="3" style="fill:var('+(i<5?'--gold':'--subtle')+')"><title>'+esc(x[0])+': '+pct(x[1])+'%</title></rect>';
+    }).join('')+
+    '<text x="0" y="94">5 Wonka bars: '+pct(topSum)+'%</text>'+
+    '<text x="'+(5*step+bw/2)+'" y="94" text-anchor="middle">Other '+pct(other)+'%</text></svg>';
+})();
+(function(){
+  var total=DATA.coffee.reduce(function(a,d){return a+d[1]},0),sum=0,cum=DATA.coffee.map(function(d){sum+=d[1];return sum/total}),W=vizW('coffee');
+  var pts=cum.map(function(c,i){return (i/79*W).toFixed(1)+','+(92-c*86).toFixed(1)}).join(' ');
+  var x=41/79*W,y=92-cum[41]*86;
+  $('[data-viz=coffee]').innerHTML='<svg viewBox="0 0 '+W+' 96" role="img" aria-label="Cumulative revenue curve reaching 80 percent at product 42 of 80"><path d="M0 92L'+W+' 6" style="stroke:var(--border);stroke-dasharray:4 4;fill:none"/><polyline points="'+pts+'" style="fill:none;stroke:var(--green);stroke-width:2.5"/><path d="M'+x+' 92V'+y+'" style="stroke:var(--gold);stroke-width:1.5"/><circle cx="'+x+'" cy="'+y+'" r="4" style="fill:var(--gold)"/><text x="'+(x+8)+'" y="'+(y+18)+'">42 products → 80%</text></svg>';
+})();
+}
+drawViz();
+function redrawAll(){try{drawViz()}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',redrawAll);else redrawAll();
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(redrawAll,150)});
+})();
+</script>
 </body>
 </html>
