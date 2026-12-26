@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html data-theme="day" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratham.ds — Unique Data Science Field Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg:#091326; --sec:#0d1a30; --card:#0c191c; --inner:#071114; --text:#F0F4FA; --sub:#A6B8C7;
+      --border:rgba(52,211,153,0.22); --green:#92C0A5; --gold:#E5B869; --coral:#E07A5F; --sky:#38BDF8;
+      --btn-txt:#091326; --chip:#11282d;
+    }
+    html[data-theme="day"] {
+      --bg:#FAF7F0; --sec:#F2ECE1; --card:#FAF7F0; --inner:#EFE8DC; --text:#1F3A2B; --sub:#3E5246;
+      --border:#D6CBB8; --green:#2F5233; --gold:#9A6A12; --coral:#B84A39; --sky:#1E5D6A;
+      --btn-txt:#FAF6EE; --chip:#E8DFD3;
+    }
+    body { margin:0; font-family:'Plus Jakarta Sans',sans-serif; background:var(--sec); color:var(--text); transition:background .25s,color .25s; }
+    .lab-card { background:var(--card); border:1px solid var(--border); border-radius:1rem; padding:1.5rem; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+    .lab-box { background:var(--inner); border:1px solid var(--border); border-radius:.65rem; padding:.55rem .65rem; min-width:0; }
+    .lab-k { display:block; font:600 9px/1.2 'JetBrains Mono',monospace; text-transform:uppercase; color:var(--sub); letter-spacing:.04em; }
+    .lab-v { display:block; font:700 14px/1.2 'JetBrains Mono',monospace; color:var(--text); margin-top:3px; font-variant-numeric:tabular-nums; }
+    .lab-wrap { background:var(--inner); border:1px solid var(--border); border-radius:.75rem; overflow:hidden; position:relative; }
+    .lab-cv { display:block; width:100%; height:195px; touch-action:none; }
+    .lab-rng { width:100%; height:18px; accent-color:var(--green); cursor:pointer; background:transparent; }
+    .lab-chip { font:600 10px/1 'JetBrains Mono',monospace; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:var(--inner); color:var(--text); cursor:pointer; transition:.15s; }
+    .lab-chip:hover { border-color:var(--green); background:var(--chip); }
+    .lab-chip[aria-pressed="true"] { background:var(--green); color:var(--btn-txt); border-color:var(--green); }
+    .bar-track { height:8px; border-radius:999px; background:rgba(127,127,127,0.18); overflow:hidden; }
+    .bar-fill { height:100%; border-radius:999px; transition:width .25s ease; }
+  </style>
+</head>
+<body class="antialiased">
+
+<section class="py-14 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto" id="lab">
+  <!-- Header + Theme Switcher -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <div>
+      <span class="font-mono text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">07 // Data Science Field Lab</span>
+      <h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight mt-1">Interactive Analytics &amp; ML Workbench</h2>
+      <p class="text-sm sm:text-base mt-2 max-w-2xl" style="color:var(--sub)">Four original data science sandboxes running live inference, causal traps, optimization dynamics, and Lorenz/Pareto math directly in your browser.</p>
+    </div>
+    <button onclick="toggleLabTheme()" class="lab-chip self-start md:self-auto px-4 py-2 text-xs" id="themeBtn" type="button">☀ Day Sky / Switch Theme</button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- EXP 01: SIMPSON'S PARADOX EXPLORER -->
+    <article class="lab-card">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color:var(--sub)">Exp 01 · Causal Data Analysis</span>
+          <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="border-color:var(--border)" id="sp-badge">Paradox Active!</span>
+        </div>
+        <h3 class="font-['Fraunces'] text-2xl mb-1.5">Simpson’s Paradox Simulator</h3>
+        <p class="text-xs mb-4 leading-relaxed" style="color:var(--sub)">Campaign A outperforms Campaign B inside <strong>both</strong> Desktop (36% vs 30%) and Mobile (14% vs 10%). Skew the traffic mix below and watch the pooled average reverse the winner.</p>
+
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <div class="lab-box"><span class="lab-k">Pooled A</span><span class="lab-v" style="color:var(--green)" id="sp-poolA">0%</span></div>
+          <div class="lab-box"><span class="lab-k">Pooled B</span><span class="lab-v" style="color:var(--gold)" id="sp-poolB">0%</span></div>
+          <div class="lab-box"><span class="lab-k">Mix (A Mob)</span><span class="lab-v" id="sp-mix">85%</span></div>
+        </div>
+
+        <div class="lab-box p-3 space-y-2.5 mb-3 font-mono text-[11px]">
+          <div>
+            <div class="flex justify-between mb-1"><span>Desktop: A (36%) vs B (30%)</span><span style="color:var(--green)">A wins +6%</span></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bar-track"><div class="bar-fill" style="width:72%;background:var(--green)"></div></div>
+              <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--gold)"></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span>Mobile: A (14%) vs B (10%)</span><span style="color:var(--green)">A wins +4%</span></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bar-track"><div class="bar-fill" style="width:28%;background:var(--green)"></div></div>
+              <div class="bar-track"><div class="bar-fill" style="width:20%;background:var(--gold)"></div></div>
+            </div>
+          </div>
+          <div class="pt-2 border-t" style="border-color:var(--border)">
+            <div class="flex justify-between mb-1 font-bold"><span>Pooled Overall Result</span><span id="sp-winner">B wins!</span></div>
+            <div class="space-y-1.5">
+              <div class="bar-track"><div class="bar-fill" id="sp-barA" style="background:var(--green)"></div></div>
+              <div class="bar-track"><div class="bar-fill" id="sp-barB" style="background:var(--gold)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between font-mono text-[11px] mb-1"><span style="color:var(--sub)">Confounder Skew (% Mobile in A vs Desktop in B)</span><span class="font-bold" id="sp-skew-v">85%</span></div>
+        <input class="lab-rng" id="sp-skew" type="range" min="15" max="92" value="85" />
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          <button class="lab-chip" onclick="SP.set(85)" type="button">Biased Split (85%)</button>
+          <button class="lab-chip" onclick="SP.set(50)" type="button">Randomized A/B (50%)</button>
+        </div>
+      </div>
+      <div class="pt-3 mt-4 border-t flex justify-between text-xs font-mono" style="border-color:var(--border);color:var(--sub)">
+        <span>Why subgroup stratification beats naive averages</span>
+        <span class="font-['Caveat'] text-lg" style="color:var(--gold)">confounding trap</span>
+      </div>
+    </article>
+
+    <!-- EXP 02: BAYESIAN A/B POSTERIOR LAB -->
+    <article class="lab-card">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color:var(--sub)">Exp 02 · Bayesian Inference</span>
+          <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="border-color:var(--border);color:var(--green)">Beta-Binomial</span>
+        </div>
+        <h3 class="font-['Fraunces'] text-2xl mb-1.5">Bayesian A/B Posterior Lab</h3>
+        <p class="text-xs mb-4 leading-relaxed" style="color:var(--sub)">Compare live Beta posterior distributions from conversion counts. Watch uncertainty narrow as sample size <code class="font-mono">n</code> grows and compute exact <code class="font-mono">P(B &gt; A)</code>.</p>
+
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <div class="lab-box"><span class="lab-k">P(B beats A)</span><span class="lab-v" style="color:var(--gold)" id="ab-prob">0%</span></div>
+          <div class="lab-box"><span class="lab-k">Rel. Lift</span><span class="lab-v" style="color:var(--green)" id="ab-lift">+0%</span></div>
+          <div class="lab-box"><span class="lab-k">Sample n</span><span class="lab-v" id="ab-n">200</span></div>
+        </div>
+
+        <div class="lab-wrap mb-3"><canvas class="lab-cv" id="ab-cv" style="height:168px"></canvas></div>
+
+        <div class="grid grid-cols-2 gap-3 font-mono text-[11px]">
+          <div>
+            <div class="flex justify-between"><span style="color:var(--green)">A Conv Rate</span><span id="ab-ra">12.0%</span></div>
+            <input class="lab-rng" id="ab-ca" type="range" min="2" max="35" value="12" />
+          </div>
+          <div>
+            <div class="flex justify-between"><span style="color:var(--gold)">B Conv Rate</span><span id="ab-rb">16.5%</span></div>
+            <input class="lab-rng" id="ab-cb" type="range" min="2" max="35" step="0.5" value="16.5" />
+          </div>
+        </div>
+        <div class="flex justify-between font-mono text-[11px] mt-1"><span style="color:var(--sub)">Visitors per Variant (n)</span><span id="ab-nv">200</span></div>
+        <input class="lab-rng" id="ab-ns" type="range" min="40" max="1500" step="20" value="200" />
+      </div>
+      <div class="pt-3 mt-4 border-t flex justify-between text-xs font-mono" style="border-color:var(--border);color:var(--sub)">
+        <span>Exact numerical integration over Beta PDFs</span>
+        <span class="font-['Caveat'] text-lg" style="color:var(--gold)">posterior certainty</span>
+      </div>
+    </article>
+
+    <!-- EXP 03: GRADIENT DESCENT CONTOUR NAVIGATOR -->
+    <article class="lab-card">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color:var(--sub)">Exp 03 · ML Optimization</span>
+          <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="border-color:var(--border)" id="gd-stat">Ready</span>
+        </div>
+        <h3 class="font-['Fraunces'] text-2xl mb-1.5">Gradient Descent Contour Lab</h3>
+        <p class="text-xs mb-4 leading-relaxed" style="color:var(--sub)">Click anywhere on the loss valley to set initial weights. Tune learning rate <code class="font-mono">η</code> and momentum <code class="font-mono">β</code> to balance smooth convergence against oscillation.</p>
+
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <div class="lab-box"><span class="lab-k">Step</span><span class="lab-v" id="gd-step">0</span></div>
+          <div class="lab-box"><span class="lab-k">Loss J(w)</span><span class="lab-v" style="color:var(--green)" id="gd-loss">0.00</span></div>
+          <div class="lab-box"><span class="lab-k">Status</span><span class="lab-v" style="color:var(--gold)" id="gd-mode">Stable</span></div>
+        </div>
+
+        <div class="lab-wrap mb-3"><canvas class="lab-cv cursor-crosshair" id="gd-cv" style="height:175px"></canvas></div>
+
+        <div class="grid grid-cols-2 gap-3 font-mono text-[11px]">
+          <div>
+            <div class="flex justify-between"><span style="color:var(--sub)">Learning Rate (η)</span><span id="gd-lrv">0.14</span></div>
+            <input class="lab-rng" id="gd-lr" type="range" min="0.02" max="0.36" step="0.01" value="0.14" />
+          </div>
+          <div>
+            <div class="flex justify-between"><span style="color:var(--sub)">Momentum (β)</span><span id="gd-momv">0.60</span></div>
+            <input class="lab-rng" id="gd-mom" type="range" min="0" max="0.90" step="0.05" value="0.60" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          <button class="lab-chip" onclick="GD.run()" type="button">▶ Animate</button>
+          <button class="lab-chip" onclick="GD.step()" type="button">Step +1</button>
+          <button class="lab-chip" onclick="GD.reset()" type="button">↻ Reset</button>
+          <button class="lab-chip" onclick="GD.preset(0.33,0)" type="button">Oscillate (η=0.33)</button>
+        </div>
+      </div>
+      <div class="pt-3 mt-4 border-t flex justify-between text-xs font-mono" style="border-color:var(--border);color:var(--sub)">
+        <span>Click valley to drop weights • Ellipses = loss contours</span>
+        <span class="font-['Caveat'] text-lg" style="color:var(--gold)">∇J(w₁, w₂)</span>
+      </div>
+    </article>
+
+    <!-- EXP 04: PARETO 80/20 & GINI CONCENTRATION LAB -->
+    <article class="lab-card">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color:var(--sub)">Exp 04 · Business Analytics</span>
+          <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="border-color:var(--border);color:var(--gold)">20 SKU Portfolio</span>
+        </div>
+        <h3 class="font-['Fraunces'] text-2xl mb-1.5">Pareto 80/20 &amp; Gini Analyzer</h3>
+        <p class="text-xs mb-4 leading-relaxed" style="color:var(--sub)">Explore SKU revenue concentration like in <em>Nassau Candy</em> vs. <em>Afficionado Coffee</em>. Adjust power-law skew <code class="font-mono">α</code> to watch the 80% cutoff and Gini index shift.</p>
+
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <div class="lab-box"><span class="lab-k">SKUs for 80%</span><span class="lab-v" style="color:var(--green)" id="pa-cut">5 / 20</span></div>
+          <div class="lab-box"><span class="lab-k">Top 20% Share</span><span class="lab-v" style="color:var(--gold)" id="pa-top">0%</span></div>
+          <div class="lab-box"><span class="lab-k">Gini Index</span><span class="lab-v" id="pa-gini">0.00</span></div>
+        </div>
+
+        <div class="lab-wrap mb-3"><canvas class="lab-cv" id="pa-cv" style="height:175px"></canvas></div>
+
+        <div class="flex justify-between font-mono text-[11px]"><span style="color:var(--sub)">Catalog Skew Exponent (α)</span><span id="pa-av">1.15</span></div>
+        <input class="lab-rng" id="pa-a" type="range" min="0" max="2.1" step="0.05" value="1.15" />
+        <div class="flex flex-wrap gap-1.5 mt-2" id="pa-chips">
+          <button class="lab-chip" aria-pressed="true" onclick="PA.set(1.35,this)" type="button">Nassau Skew</button>
+          <button class="lab-chip" aria-pressed="false" onclick="PA.set(0.55,this)" type="button">Coffee Broad</button>
+          <button class="lab-chip" aria-pressed="false" onclick="PA.set(0,this)" type="button">Uniform (G=0)</button>
+        </div>
+      </div>
+      <div class="pt-3 mt-4 border-t flex justify-between text-xs font-mono" style="border-color:var(--border);color:var(--sub)">
+        <span>Bars = SKU share • Curve = Cumulative % • Dash = 80%</span>
+        <span class="font-['Caveat'] text-lg" style="color:var(--gold)">80/20 concentration</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  const pal = () => {
+    const cs = getComputedStyle(document.documentElement), night = document.documentElement.getAttribute('data-theme') === 'night';
+    return {
+      night, text: cs.getPropertyValue('--text').trim(), sub: cs.getPropertyValue('--sub').trim(),
+      green: cs.getPropertyValue('--green').trim(), gold: cs.getPropertyValue('--gold').trim(),
+      coral: cs.getPropertyValue('--coral').trim(), grid: night ? 'rgba(240,244,250,0.08)' : 'rgba(31,58,43,0.09)'
+    };
+  };
+
+  function cvSetup(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const r = c.getBoundingClientRect(), w = Math.max(240, Math.round(r.width)), h = Math.max(150, Math.round(r.height)), dpr = Math.min(devicePixelRatio || 1, 2);
+    if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr; }
+    const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    return { c, ctx, w, h };
+  }
+
+  // 1. SIMPSON'S PARADOX
+  window.SP = (function () {
+    let mA = 85;
+    function render() {
+      const rA = (100 - mA) * 0.36 + mA * 0.14, mB = 100 - mA, rB = (100 - mB) * 0.30 + mB * 0.10, p = pal();
+      document.getElementById('sp-poolA').textContent = rA.toFixed(1) + '%';
+      document.getElementById('sp-poolB').textContent = rB.toFixed(1) + '%';
+      document.getElementById('sp-mix').textContent = mA + '%';
+      document.getElementById('sp-skew-v').textContent = mA + '%';
+      document.getElementById('sp-barA').style.width = (rA * 2.4).toFixed(1) + '%';
+      document.getElementById('sp-barB').style.width = (rB * 2.4).toFixed(1) + '%';
+      const rev = rB > rA, badge = document.getElementById('sp-badge'), win = document.getElementById('sp-winner');
+      badge.textContent = rev ? 'Paradox Active!' : 'Consistent Trend';
+      badge.style.color = rev ? p.coral : p.green;
+      win.textContent = rev ? `B leads (+${(rB - rA).toFixed(1)}%)` : (rA > rB ? `A leads (+${(rA - rB).toFixed(1)}%)` : 'Tie');
+      win.style.color = rev ? p.gold : p.green;
+    }
+    document.getElementById('sp-skew').addEventListener('input', e => { mA = +e.target.value; render(); });
+    return { set(v) { mA = v; document.getElementById('sp-skew').value = v; render(); }, render };
+  })();
+
+  // 2. BAYESIAN A/B POSTERIOR
+  const AB = (function () {
+    function lgamma(z) {
+      const c = [76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+      let x = z, y = z, tmp = x + 5.5; tmp -= (x + 0.5) * Math.log(tmp); let ser = 1.000000000190015;
+      for (let j = 0; j < 6; j++) ser += c[j] / ++y;
+      return -tmp + Math.log(2.5066282746310005 * ser / x);
+    }
+    const betaPdf = (x, a, b) => Math.exp((a - 1) * Math.log(x) + (b - 1) * Math.log(1 - x) - (lgamma(a) + lgamma(b) - lgamma(a + b)));
+    function render() {
+      const rA = +document.getElementById('ab-ca').value, rB = +document.getElementById('ab-cb').value, n = +document.getElementById('ab-ns').value;
+      document.getElementById('ab-ra').textContent = rA.toFixed(1) + '%';
+      document.getElementById('ab-rb').textContent = rB.toFixed(1) + '%';
+      document.getElementById('ab-nv').textContent = n;
+      document.getElementById('ab-n').textContent = n;
+      const aA = 2 + Math.round(n * rA / 100), bA = 2 + n - Math.round(n * rA / 100);
+      const aB = 2 + Math.round(n * rB / 100), bB = 2 + n - Math.round(n * rB / 100);
+      const N = 160, dx = 0.48 / N, xs = [], pA = [], pB = [];
+      let sA = 0, sB = 0;
+      for (let i = 0; i <= N; i++) {
+        const x = 0.005 + i * dx, va = betaPdf(x, aA, bA), vb = betaPdf(x, aB, bB);
+        xs.push(x); pA.push(va); pB.push(vb); sA += va * dx; sB += vb * dx;
+      }
+      let prob = 0, cdfA = 0;
+      for (let i = 0; i <= N; i++) { pA[i] /= sA; pB[i] /= sB; cdfA += pA[i] * dx; prob += pB[i] * cdfA * dx; }
+      const lift = ((rB - rA) / rA) * 100;
+      document.getElementById('ab-prob').textContent = (prob * 100).toFixed(1) + '%';
+      document.getElementById('ab-lift').textContent = (lift >= 0 ? '+' : '') + lift.toFixed(1) + '%';
+
+      const s = cvSetup('ab-cv'); if (!s) return;
+      const { ctx, w, h } = s, p = pal(), pad = { l: 14, r: 14, t: 14, b: 22 }, pw = w - 28, ph = h - 36;
+      const mx = Math.max(...pA, ...pB, 1), X = x => pad.l + ((x - 0.005) / 0.48) * pw, Y = y => pad.t + (1 - y / mx) * ph;
+      ctx.strokeStyle = p.grid; ctx.beginPath(); ctx.moveTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
+      const drawCurve = (arr, col) => {
+        ctx.save(); ctx.beginPath(); ctx.moveTo(X(xs[0]), h - pad.b);
+        xs.forEach((x, i) => ctx.lineTo(X(x), Y(arr[i])));
+        ctx.lineTo(X(xs[N]), h - pad.b); ctx.closePath(); ctx.fillStyle = col; ctx.globalAlpha = 0.18; ctx.fill(); ctx.restore();
+        ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath();
+        xs.forEach((x, i) => i ? ctx.lineTo(X(x), Y(arr[i])) : ctx.moveTo(X(x), Y(arr[i]))); ctx.stroke();
+      };
+      drawCurve(pA, p.green); drawCurve(pB, p.gold);
+      ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace';
+      [5, 15, 25, 35, 45].forEach(pct => ctx.fillText(pct + '%', X(pct / 100) - 8, h - 6));
+    }
+    ['ab-ca', 'ab-cb', 'ab-ns'].forEach(id => document.getElementById(id).addEventListener('input', render));
+    return { render };
+  })();
+
+  // 3. GRADIENT DESCENT CONTOUR NAVIGATOR
+  window.GD = (function () {
+    let w1 = -0.82, w2 = 0.72, v1 = 0, v2 = 0, path = [{ x: -0.82, y: 0.72 }], timer = null;
+    const loss = (x, y) => 0.35 * (x + y) ** 2 + 3.2 * (x - y) ** 2;
+    const grad = (x, y) => [0.35 * (x + y) + 3.2 * (x - y), 0.35 * (x + y) - 3.2 * (x - y)];
+    function step() {
+      const lr = +document.getElementById('gd-lr').value, mom = +document.getElementById('gd-mom').value;
+      const [gx, gy] = grad(w1, w2);
+      v1 = mom * v1 - lr * gx; v2 = mom * v2 - lr * gy; w1 += v1; w2 += v2;
+      path.push({ x: w1, y: w2 });
+      if (Math.abs(w1) > 2.2 || Math.abs(w2) > 2.2) { clearInterval(timer); timer = null; }
+      render();
+    }
+    function run() {
+      if (timer) { clearInterval(timer); timer = null; render(); return; }
+      timer = setInterval(() => { if (path.length > 75 || loss(w1, w2) < 1e-4) { clearInterval(timer); timer = null; } else step(); }, 55);
+    }
+    function reset(x = -0.82, y = 0.72) { clearInterval(timer); timer = null; w1 = x; w2 = y; v1 = 0; v2 = 0; path = [{ x, y }]; render(); }
+    function render() {
+      const lr = +document.getElementById('gd-lr').value, mom = +document.getElementById('gd-mom').value, L = loss(w1, w2);
+      document.getElementById('gd-lrv').textContent = lr.toFixed(2);
+      document.getElementById('gd-momv').textContent = mom.toFixed(2);
+      document.getElementById('gd-step').textContent = path.length - 1;
+      document.getElementById('gd-loss').textContent = L > 99 ? '>99' : L.toFixed(3);
+      const div = Math.abs(w1) > 1.35 || Math.abs(w2) > 1.35;
+      document.getElementById('gd-mode').textContent = div ? 'Diverging!' : L < 0.01 ? 'Converged' : 'Descending';
+      document.getElementById('gd-stat').textContent = timer ? 'Running' : 'Interactive';
+
+      const s = cvSetup('gd-cv'); if (!s) return;
+      const { ctx, w, h } = s, p = pal(), cx = w / 2, cy = h / 2, sc = Math.min(w, h) * 0.44;
+      const X = x => cx + x * sc, Y = y => cy - y * sc;
+      // Draw tilted loss contour ellipses
+      [0.2, 0.55, 1.1, 2.0, 3.3].forEach(c => {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(-Math.PI / 4);
+        ctx.strokeStyle = p.grid; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.ellipse(0, 0, Math.sqrt(c / 0.35) * sc * 0.7, Math.sqrt(c / 3.2) * sc * 0.7, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      });
+      ctx.fillStyle = p.green; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill(); // global min
+      ctx.strokeStyle = p.gold; ctx.lineWidth = 2; ctx.beginPath();
+      path.forEach((pt, i) => i ? ctx.lineTo(X(pt.x), Y(pt.y)) : ctx.moveTo(X(pt.x), Y(pt.y))); ctx.stroke();
+      ctx.fillStyle = div ? p.coral : p.gold; ctx.beginPath(); ctx.arc(X(w1), Y(w2), 5, 0, Math.PI * 2); ctx.fill();
+    }
+    document.getElementById('gd-cv').addEventListener('pointerdown', e => {
+      const c = e.currentTarget, r = c.getBoundingClientRect(), sc = Math.min(r.width, r.height) * 0.44;
+      reset(((e.clientX - r.left) - r.width / 2) / sc, (r.height / 2 - (e.clientY - r.top)) / sc);
+    });
+    ['gd-lr', 'gd-mom'].forEach(id => document.getElementById(id).addEventListener('input', render));
+    return { step, run, reset, preset(lr, mom) { document.getElementById('gd-lr').value = lr; document.getElementById('gd-mom').value = mom; reset(); run(); }, render };
+  })();
+
+  // 4. PARETO 80/20 & GINI CONCENTRATION
+  window.PA = (function () {
+    let alpha = 1.15;
+    function render() {
+      const n = 20, wts = Array.from({ length: n }, (_, i) => Math.pow(i + 1, -alpha));
+      const sum = wts.reduce((a, b) => a + b, 0), shares = wts.map(w => w / sum);
+      let cum = 0, cut = n; const cums = shares.map((s, i) => { cum += s; if (cum >= 0.8 && cut === n) cut = i + 1; return cum; });
+      const top20 = shares.slice(0, 4).reduce((a, b) => a + b, 0) * 100;
+      const asc = [...shares].sort((a, b) => a - b);
+      const gini = (2 * asc.reduce((s, v, i) => s + (i + 1) * v, 0)) / (n * asc.reduce((a, b) => a + b, 0)) - (n + 1) / n;
+
+      document.getElementById('pa-av').textContent = alpha.toFixed(2);
+      document.getElementById('pa-cut').textContent = `${cut} / ${n}`;
+      document.getElementById('pa-top').textContent = top20.toFixed(1) + '%';
+      document.getElementById('pa-gini').textContent = Math.max(0, gini).toFixed(2);
+
+      const s = cvSetup('pa-cv'); if (!s) return;
+      const { ctx, w, h } = s, p = pal(), pad = { l: 26, r: 12, t: 14, b: 20 }, pw = w - 38, ph = h - 34, bw = pw / n;
+      const maxS = Math.max(...shares, 0.15);
+      // 80% Pareto threshold line
+      const y80 = pad.t + 0.2 * ph;
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = p.coral; ctx.beginPath(); ctx.moveTo(pad.l, y80); ctx.lineTo(w - pad.r, y80); ctx.stroke(); ctx.restore();
+      // Bars
+      shares.forEach((sh, i) => {
+        const bh = (sh / maxS) * ph * 0.85, x = pad.l + i * bw + 1.5;
+        ctx.fillStyle = i < cut ? p.green : p.grid;
+        ctx.fillRect(x, pad.t + ph - bh, Math.max(2, bw - 3), bh);
+      });
+      // Cumulative line
+      ctx.strokeStyle = p.gold; ctx.lineWidth = 2.2; ctx.beginPath();
+      cums.forEach((c, i) => { const x = pad.l + (i + 0.5) * bw, y = pad.t + (1 - c) * ph; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.stroke();
+      ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace'; ctx.fillText('80%', 4, y80 + 3);
+    }
+    document.getElementById('pa-a').addEventListener('input', e => { alpha = +e.target.value; render(); });
+    return {
+      set(v, btn) {
+        alpha = v; document.getElementById('pa-a').value = v;
+        document.querySelectorAll('#pa-chips .lab-chip').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        if (btn) btn.setAttribute('aria-pressed', 'true'); render();
+      },
+      render
+    };
+  })();
+
+  window.toggleLabTheme = function () {
+    const cur = document.documentElement.getAttribute('data-theme') || 'day';
+    document.documentElement.setAttribute('data-theme', cur === 'day' ? 'night' : 'day');
+    redraw();
+  };
+  function redraw() { SP.render(); AB.render(); GD.render(); PA.render(); }
+  redraw();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redraw, 100); });
+})();
+</script>
+</body>
+</html>
