@@ -236,7 +236,7 @@
       document.getElementById('hs-peak').textContent = Math.max(...counts);
       document.getElementById('hs-badge').textContent = sh.name;
       document.getElementById('hs-badge').style.color = sh.name === 'Two peaks' ? p.coral : sh.name === 'Flat' ? p.gold : p.green;
-      document.getElementById('hs-note').textContent = 'At ' + bins + ' bin' + (bins > 1 ? 's' : '') + ': ' + sh.name.toLowerCase() + ', because ' + sh.why + '.';
+      document.getElementById('hs-note').textContent = 'At ' + bins + ' bin' + (bins > 1 ? 's' : '') + ': ' + sh.name.toLowerCase() + ' · ' + sh.why + '.';
       const s = cvSetup('hs-cv'); if (!s) return;
       const { ctx, w, h } = s, pad = { l: 24, r: 12, t: 12, b: 22 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
       const max = Math.max(...counts, 1), bw = pw / bins;
@@ -312,7 +312,7 @@
       ctx.textAlign = toRight ? 'left' : 'right';
       ctx.fillText(lbl, toRight ? xs + 6 : xs - 6, Math.max(20, Y(curve(z)) - 8));
       ctx.textAlign = 'left'; ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace';
-      ctx.fillText('2.3% beyond ±2σ', pad.l + 2, pad.t + 8);
+      ctx.fillText((2 * (1 - cdf(2)) * 100).toFixed(1) + '% beyond ±2σ', pad.l + 2, pad.t + 8);
     }
     document.getElementById('zc-range').addEventListener('input', e => { score = +e.target.value; render(); });
     return { render };
@@ -362,10 +362,12 @@
       ctx.strokeStyle = p.green; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.moveTo(X(score), pad.t + 8); ctx.lineTo(X(score), axisY); ctx.stroke();
       ctx.fillStyle = p.green; ctx.beginPath(); ctx.arc(X(score), pad.t + 8, 4.5, 0, Math.PI * 2); ctx.fill();
-      ctx.textAlign = 'left'; ctx.font = '600 9.5px "JetBrains Mono",monospace';
-      ctx.fillText('you ' + score + '%', Math.min(w - pad.r - 40, X(score) + 6), pad.t + 12);
-      ctx.textAlign = 'right'; ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace';
-      ctx.fillText('drag the strip', w - pad.r, h - 2);
+      ctx.font = '600 9.5px "JetBrains Mono",monospace';
+      const youRight = X(score) > X(q75);
+      ctx.textAlign = youRight ? 'right' : 'left';
+      ctx.fillText('you ' + score + '%', youRight ? X(score) - 6 : Math.min(w - pad.r - 40, X(score) + 6), pad.t + 26);
+      ctx.textAlign = 'left'; ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace';
+      ctx.fillText('drag the strip', pad.l, 11);
     }
     function setFromX(clientX) {
       const c = document.getElementById('pr-cv'), r = c.getBoundingClientRect();
