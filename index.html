@@ -1605,7 +1605,7 @@ html[data-theme="night"] .skill-filter.is-active {
           document.getElementById('lab2-mode').textContent = moTxt;
           document.getElementById('lab2-out').textContent = Math.round(outV);
           const dM = m - m0, dMd = md - md0;
-          const lead = Math.abs(dM) >= Math.abs(dMd) + 0.2 ? 'The mean followed the outlier; the other two hardly moved.' : 'All three are still sitting together.';
+          const lead = Math.abs(dM) >= 1.0 ? 'The mean followed the outlier; the other two hardly moved.' : 'All three are still sitting together.';
           document.getElementById('lab2-verdict').textContent =
             'Outlier at ' + Math.round(outV) + ' → mean ' + (dM >= 0 ? '+' : '−') + Math.abs(dM).toFixed(1) +
             ' · median ' + (dMd >= 0 ? '+' : '−') + Math.abs(dMd).toFixed(1) +
@@ -1629,7 +1629,9 @@ html[data-theme="night"] .skill-filter.is-active {
             ctx.moveTo(X(l.val), l.y + 8); ctx.lineTo(X(l.val) - 4, l.y + 1); ctx.lineTo(X(l.val) + 4, l.y + 1); ctx.closePath(); ctx.fill();
             ctx.textAlign = 'left'; ctx.font = '600 9.5px "JetBrains Mono",monospace';
             const label = l.name + ' ' + l.val.toFixed(1);
-            const tx = Math.min(w - padR - ctx.measureText(label).width - 2, X(l.val) + 7);
+            const tw = ctx.measureText(label).width;
+            const tx = Math.min(w - padR - tw - 2, X(l.val) + 7);
+            ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillRect(tx - 2, l.y - 7, tw + 4, 13); ctx.restore();
             ctx.fillText(label, tx, l.y + 5);
           });
           const groups = new Map();
@@ -1728,12 +1730,12 @@ html[data-theme="night"] .skill-filter.is-active {
           // numbers beside each part
           ctx.fillStyle = pal.gold; ctx.textAlign = 'center'; ctx.font = '600 9.5px "JetBrains Mono",monospace';
           ctx.fillText('med ' + st.q2.toFixed(1), Math.min(w - padR - 20, Math.max(padL + 20, X(st.q2))), boxTop - 7);
-          ctx.fillStyle = pal.green; ctx.textAlign = 'left';
-          ctx.fillText('Q1 ' + st.q1.toFixed(1), Math.max(padL, bx - 2), boxBot + 14);
-          ctx.textAlign = 'right';
-          ctx.fillText('Q3 ' + st.q3.toFixed(1), Math.min(w - padR, bx + bw + 2), boxBot + 14);
+          ctx.fillStyle = pal.green; ctx.textAlign = 'right';
+          ctx.fillText('Q1 ' + st.q1.toFixed(1), Math.max(padL + 4, bx - 4), boxBot + 14);
+          ctx.textAlign = 'left';
+          ctx.fillText('Q3 ' + st.q3.toFixed(1), Math.min(w - padR - 4, bx + bw + 4), boxBot + 14);
           ctx.fillStyle = pal.sub; ctx.textAlign = 'left'; ctx.font = '9px "JetBrains Mono",monospace';
-          ctx.fillText('whisker ' + st.wLo.toFixed(0), Math.max(padL, X(st.wLo) - 2), boxBot + 27);
+          ctx.fillText(st.wLo.toFixed(0), Math.max(padL, X(st.wLo) - 2), boxBot + 27);
           ctx.textAlign = 'right';
           ctx.fillText(st.wHi.toFixed(0), Math.min(w - padR, X(st.wHi) + 2), boxBot + 27);
           ctx.textAlign = 'right'; ctx.fillStyle = pal.coral;
@@ -1748,8 +1750,8 @@ html[data-theme="night"] .skill-filter.is-active {
             if (isOut) { ctx.strokeStyle = pal.coral; ctx.lineWidth = 2; ctx.globalAlpha = 0.25; ctx.fillStyle = pal.coral; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke(); }
             else { ctx.fillStyle = pal.green; ctx.fill(); }
           });
-          ctx.textAlign = 'right'; ctx.fillStyle = pal.sub; ctx.font = '9px "JetBrains Mono",monospace';
-          ctx.fillText('drag any dot · ringed dot = outlier', w - padR, h - 3);
+          ctx.textAlign = 'left'; ctx.fillStyle = pal.sub; ctx.font = '9px "JetBrains Mono",monospace';
+          ctx.fillText('drag any dot · ringed dot = outlier', padL, 12);
         }
         function toVal(e) {
           const r = document.getElementById('lab3-canvas').getBoundingClientRect();
