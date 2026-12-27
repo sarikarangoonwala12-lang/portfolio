@@ -872,9 +872,9 @@ html[data-theme="night"] .skill-filter.is-active {
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight">The Data Science Workbench</h2>
-              <p class="theme-text-sub text-base max-w-2xl mt-2">Four live mathematical sandboxes built in pure JS and Canvas—demonstrating threshold tuning, Ridge regularization, K-Means convergence, and outlier leverage.</p>
+              <p class="theme-text-sub text-base max-w-2xl mt-2">Four live sandboxes in plain JS and Canvas: threshold tuning on a churn model, then the three averages, the five-number summary, and two samples that share a mean but not a spread.</p>
             </div>
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full theme-card border text-xs font-mono theme-green font-semibold w-fit"><span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color:var(--accent-green);"></span><span>Live Linear Algebra &amp; ML Math</span></span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full theme-card border text-xs font-mono theme-green font-semibold w-fit"><span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color:var(--accent-green);"></span><span>Live Averages &amp; Spread</span></span>
           </div>
         </div>
 
@@ -921,93 +921,81 @@ html[data-theme="night"] .skill-filter.is-active {
             <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span id="lab1-net">Est. Retention Impact: ₹0</span><span class="theme-handwritten font-['Caveat'] text-lg">precision vs recall</span></div>
           </div>
 
-          <!-- EXP 02: Bias-Variance & Ridge Solver -->
+          <!-- EXP 02: Mean, Median & Mode -->
           <div class="p-6 rounded-2xl card-in-sec-b border shadow-lg flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2"><span class="material-symbols-outlined theme-gold text-[22px]">ssid_chart</span><span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub font-semibold">Exp 02 · Ridge Regression</span></div>
-                <span class="lab-badge-status" id="lab2-diag">Balanced Fit</span>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined theme-green text-[22px]">functions</span><span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub font-semibold">Exp 02 · Averages</span></div>
+                <span class="text-[11px] font-mono theme-inner px-2.5 py-0.5 rounded theme-green font-semibold border border-[var(--border-color)]">Drag the dots</span>
               </div>
-              <h3 class="font-['Fraunces'] text-2xl mb-1.5">Bias–Variance &amp; Ridge Solver</h3>
-              <p class="text-xs theme-text-sub mb-4 leading-relaxed">Click the plot to add points. Solves <code class="font-mono">(ΦᵀΦ + λI)w = Φᵀy</code> live via Gauss-Jordan. Push Degree up to overfit—then raise L2 <code class="font-mono">λ</code> to smooth variance.</p>
+              <h3 class="font-['Fraunces'] text-2xl mb-1.5">Mean, Median &amp; Mode</h3>
+              <p class="text-xs theme-text-sub mb-4 leading-relaxed">Nine daily tips sit on a number line. Drag any dot, then drag the tenth <strong class="font-semibold">outlier</strong> far to the right and watch which average follows it.</p>
               <div class="lab-metrics-strip">
-                <div class="lab-metric-box"><span class="lab-metric-k">Train RMSE</span><span class="lab-metric-v theme-green" id="lab2-trmse">0.00</span></div>
-                <div class="lab-metric-box"><span class="lab-metric-k">Test RMSE</span><span class="lab-metric-v theme-gold" id="lab2-termse">0.00</span></div>
-                <div class="lab-metric-box"><span class="lab-metric-k">Train R²</span><span class="lab-metric-v" id="lab2-r2">0.00</span></div>
-                <div class="lab-metric-box"><span class="lab-metric-k">Tr / Te</span><span class="lab-metric-v" id="lab2-n">0/0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Mean</span><span class="lab-metric-v theme-green" id="lab2-mean">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Median</span><span class="lab-metric-v theme-gold" id="lab2-med">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Mode</span><span class="lab-metric-v" id="lab2-mode">0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Outlier</span><span class="lab-metric-v" style="color:var(--accent-coral)" id="lab2-out">0</span></div>
               </div>
-              <div class="lab-canvas-wrap mb-2"><canvas class="lab-canvas" id="lab2-canvas" aria-label="Polynomial regression plot"></canvas></div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4">
-                <div><div class="lab-row"><span class="lab-label">Degree (d)</span><span class="lab-val" id="lab2-deg-val">3</span></div><input aria-label="Polynomial degree" class="lab-range" id="lab2-deg" max="9" min="1" step="1" type="range" value="3" /></div>
-                <div><div class="lab-row"><span class="lab-label">Ridge Penalty (λ)</span><span class="lab-val" id="lab2-lam-val">0.05</span></div><input aria-label="Ridge regularization lambda" class="lab-range" id="lab2-lam" max="4" min="0" step="0.01" type="range" value="0.6" /></div>
-              </div>
-              <div class="lab-chips" id="lab2-presets">
-                <button class="lab-chip" aria-pressed="true" onclick="Lab2.loadPreset('fare',this)" type="button">Fare Curve</button>
-                <button class="lab-chip" aria-pressed="false" onclick="Lab2.loadPreset('sine',this)" type="button">Sine Wave</button>
-                <button class="lab-chip" aria-pressed="false" onclick="Lab2.loadPreset('quad',this)" type="button">Quadratic</button>
-                <button class="lab-chip" onclick="Lab2.resetCurrent()" type="button">↻ Reset</button>
-              </div>
-            </div>
-            <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span>● Train (75%) ○ Test (25%) • Click to add</span><span class="theme-handwritten font-['Caveat'] text-lg">L2 regularization</span></div>
-          </div>          <!-- EXP 03: K-Means & Elbow -->
-          <div class="p-6 rounded-2xl card-in-sec-b border shadow-lg flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2"><span class="material-symbols-outlined theme-green text-[22px]">bubble_chart</span><span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub font-semibold">Exp 03 · Unsupervised ML</span></div>
-                <span class="text-[11px] font-mono theme-inner px-2.5 py-0.5 rounded theme-green font-semibold border border-[var(--border-color)]" id="lab3-status">Converged</span>
-              </div>
-              <h3 class="font-['Fraunces'] text-2xl mb-1.5">K-Means Segmentation &amp; Elbow</h3>
-              <p class="text-xs theme-text-sub mb-4 leading-relaxed">Step through Lloyd’s algorithm on customer spend vs. frequency telemetry. Watch centroids migrate and verify optimal <code class="font-mono">k</code> on the live WCSS Elbow plot.</p>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3 items-stretch">
-                <div class="sm:col-span-8 lab-canvas-wrap"><canvas class="lab-canvas" id="lab3-canvas" style="height:195px;cursor:default;" aria-label="K-Means scatter plot"></canvas></div>
-                <div class="sm:col-span-4 p-3 rounded-xl theme-inner border border-[var(--border-color)] flex flex-col justify-between">
-                  <div>
-                    <div class="text-[10px] font-mono uppercase theme-text-sub font-semibold mb-1">Elbow (WCSS)</div>
-                    <svg class="lab-elbow-svg" id="lab3-elbow" viewBox="0 0 140 62" aria-label="Elbow curve"></svg>
-                  </div>
-                  <div class="space-y-1.5 pt-2 border-t border-[var(--border-color)] font-mono text-[10px]">
-                    <div class="flex justify-between"><span class="theme-text-sub">Iteration</span><span class="font-bold" id="lab3-iter">0</span></div>
-                    <div class="flex justify-between"><span class="theme-text-sub">Inertia</span><span class="font-bold theme-gold" id="lab3-inertia">0.00</span></div>
-                    <div class="flex justify-between"><span class="theme-text-sub">Active k</span><span class="font-bold theme-green" id="lab3-k-read">3</span></div>
-                  </div>
-                </div>
-              </div>
-              <div class="lab-row"><span class="lab-label">Clusters (k)</span><span class="lab-val" id="lab3-k-val">k = 3</span></div>
-              <input aria-label="Number of clusters k" class="lab-range" id="lab3-k" max="6" min="2" step="1" type="range" value="3" />
+              <div class="lab-canvas-wrap mb-2"><canvas class="lab-canvas lab-canvas-drag" id="lab2-canvas" style="height:186px" aria-label="Number line with nine draggable points, one draggable outlier, and mean, median and mode markers"></canvas></div>
+              <div class="p-2.5 rounded-lg theme-inner border border-[var(--border-color)] text-[11px] font-mono theme-text-sub" id="lab2-verdict">Drag a dot to see which average moves.</div>
               <div class="lab-chips">
-                <button class="lab-chip" onclick="Lab3.step()" type="button">Step +1</button>
-                <button class="lab-chip" onclick="Lab3.converge()" type="button">Converge</button>
-                <button class="lab-chip" onclick="Lab3.reseed()" type="button">Re-seed</button>
-                <button class="lab-chip" onclick="Lab3.nextDataset()" type="button" id="lab3-ds-btn">Dataset: Retail Blobs</button>
+                <button class="lab-chip" onclick="Lab2.sendOutlier()" type="button">Send outlier far right</button>
+                <button class="lab-chip" onclick="Lab2.reset()" type="button">Reset points</button>
               </div>
             </div>
-            <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span>Crosshairs = Centroids • Tethers = Assignment</span><span class="theme-handwritten font-['Caveat'] text-lg">Lloyd's algorithm</span></div>
+            <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span>Mean runs · median barely moves · mode does not care</span><span class="theme-handwritten font-['Caveat'] text-lg">sensitive vs robust</span></div>
           </div>
 
-          <!-- EXP 04: Correlation & Outlier Leverage -->
+          <!-- EXP 03: Quartiles & Box Plot -->
           <div class="p-6 rounded-2xl card-in-sec-b border shadow-lg flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2"><span class="material-symbols-outlined theme-gold text-[22px]">scatter_plot</span><span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub font-semibold">Exp 04 · Robust Stats</span></div>
-                <span class="text-[11px] font-mono theme-inner px-2.5 py-0.5 rounded theme-gold font-semibold border border-[var(--border-color)]">Drag Outlier</span>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined theme-gold text-[22px]">bar_chart</span><span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub font-semibold">Exp 03 · Spread</span></div>
+                <span class="text-[11px] font-mono theme-inner px-2.5 py-0.5 rounded theme-gold font-semibold border border-[var(--border-color)]">Box plot</span>
               </div>
-              <h3 class="font-['Fraunces'] text-2xl mb-1.5">Correlation &amp; Outlier Leverage Lab</h3>
-              <p class="text-xs theme-text-sub mb-4 leading-relaxed">Drag the gold-ringed point (or any dot). Compare how one high-leverage outlier pulls <strong class="font-semibold">OLS &amp; Pearson r</strong> while <strong class="font-semibold">Theil–Sen &amp; Spearman ρ</strong> stay anchored.</p>
+              <h3 class="font-['Fraunces'] text-2xl mb-1.5">Quartiles &amp; Box Plot</h3>
+              <p class="text-xs theme-text-sub mb-4 leading-relaxed">The same kind of point cloud, now with a box plot above it: Q1, the median, Q3, the IQR box, whiskers at 1.5&times;IQR, and any point past them flagged as an outlier.</p>
               <div class="lab-metrics-strip">
-                <div class="lab-metric-box"><span class="lab-metric-k">Pearson r</span><span class="lab-metric-v theme-green" id="lab4-pearson">0.00</span></div>
-                <div class="lab-metric-box"><span class="lab-metric-k">Spearman ρ</span><span class="lab-metric-v theme-gold" id="lab4-spearman">0.00</span></div>
-                <div class="lab-metric-box"><span class="lab-metric-k">OLS Slope</span><span class="lab-metric-v" id="lab4-ols">0.00</span></div>
-                <div class="lab-metric-box"><span class="lab-metric-k">Theil-Sen</span><span class="lab-metric-v" id="lab4-ts">0.00</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Q1</span><span class="lab-metric-v theme-green" id="lab3-q1">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Median</span><span class="lab-metric-v theme-gold" id="lab3-med">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Q3</span><span class="lab-metric-v" id="lab3-q3">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">IQR</span><span class="lab-metric-v" style="color:var(--accent-coral)" id="lab3-iqr">0.0</span></div>
               </div>
-              <div class="lab-canvas-wrap mb-3"><canvas class="lab-canvas lab-canvas-drag" id="lab4-canvas" aria-label="Interactive outlier leverage scatter plot"></canvas></div>
-              <div class="p-2.5 rounded-lg theme-inner border border-[var(--border-color)] text-[11px] font-mono theme-text-sub" id="lab4-verdict">Loading comparison...</div>
-              <div class="lab-chips" id="lab4-presets">
-                <button class="lab-chip" aria-pressed="true" onclick="Lab4.loadPreset('anscombe3',this)" type="button">Anscombe III</button>
-                <button class="lab-chip" aria-pressed="false" onclick="Lab4.loadPreset('coffee',this)" type="button">Margin vs Volume</button>
-                <button class="lab-chip" aria-pressed="false" onclick="Lab4.loadPreset('spurious',this)" type="button">Zero Signal + Outlier</button>
+              <div class="lab-canvas-wrap mb-2"><canvas class="lab-canvas lab-canvas-drag" id="lab3-canvas" style="height:200px" aria-label="Box plot with quartiles, whiskers and flagged outliers above a draggable dot strip"></canvas></div>
+              <div class="p-2.5 rounded-lg theme-inner border border-[var(--border-color)] text-[11px] font-mono theme-text-sub" id="lab3-verdict">Drag a point to move the box.</div>
+              <div class="lab-chips">
+                <button class="lab-chip" onclick="Lab3.reset()" type="button">Reset points</button>
+                <button class="lab-chip" onclick="Lab3.addOutlier()" type="button">Push one point out</button>
               </div>
             </div>
-            <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span>― OLS Fit &nbsp; ┈ Theil–Sen Median</span><span class="theme-handwritten font-['Caveat'] text-lg">r vs ρ resilience</span></div>
+            <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span>Box = middle 50% · whisker = 1.5&times;IQR · dot beyond = outlier</span><span class="theme-handwritten font-['Caveat'] text-lg">five-number summary</span></div>
+          </div>
+
+          <!-- EXP 04: Same Mean, Different Spread -->
+          <div class="p-6 rounded-2xl card-in-sec-b border shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[22px]" style="color:var(--accent-coral)">swap_horiz</span><span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub font-semibold">Exp 04 · Variance</span></div>
+                <span class="text-[11px] font-mono theme-inner px-2.5 py-0.5 rounded font-semibold border border-[var(--border-color)]" style="color:var(--accent-coral)">Same centre</span>
+              </div>
+              <h3 class="font-['Fraunces'] text-2xl mb-1.5">Same Mean, Different Spread</h3>
+              <p class="text-xs theme-text-sub mb-4 leading-relaxed">Two nine-day samples with the <strong class="font-semibold">same mean</strong>. Stretch one with the spread slider: the mean stays put while the standard deviation grows.</p>
+              <div class="lab-metrics-strip">
+                <div class="lab-metric-box"><span class="lab-metric-k">Mean A</span><span class="lab-metric-v theme-green" id="lab4-ma">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Mean B</span><span class="lab-metric-v theme-green" id="lab4-mb">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">SD A</span><span class="lab-metric-v theme-gold" id="lab4-sda">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">SD B</span><span class="lab-metric-v theme-gold" id="lab4-sdb">0.0</span></div>
+              </div>
+              <div class="lab-canvas-wrap mb-2"><canvas class="lab-canvas" id="lab4-canvas" style="height:186px;cursor:default" aria-label="Two dot strips with equal means and different spread"></canvas></div>
+              <div class="p-2.5 rounded-lg theme-inner border border-[var(--border-color)] text-[11px] font-mono theme-text-sub" id="lab4-verdict">Both samples sit on the same mean.</div>
+              <div class="lab-row"><span class="lab-label">Spread of sample B (&times; A)</span><span class="lab-val" id="lab4-spread-val">1.60&times;</span></div>
+              <input aria-label="Spread multiplier for sample B" class="lab-range" id="lab4-spread" max="2.5" min="0.3" step="0.05" type="range" value="1.6" />
+              <div class="lab-chips">
+                <button class="lab-chip" onclick="Lab4.setSpread(0.4)" type="button">Tight (0.4&times;)</button>
+                <button class="lab-chip" onclick="Lab4.setSpread(2.4)" type="button">Wide (2.4&times;)</button>
+              </div>
+            </div>
+            <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span>Mean = centre · SD = spread</span><span class="theme-handwritten font-['Caveat'] text-lg">two samples, one average</span></div>
           </div>
         </div>
       </div>
@@ -1592,175 +1580,96 @@ html[data-theme="night"] .skill-filter.is-active {
       'use strict';
       const H = window.LabHelpers;
 
-      // EXP 02: Polynomial & Ridge Regression Solver
+      // EXP 02: Mean, Median & Mode
       window.Lab2 = (function () {
-        let preset = 'fare', degree = 3, lambda = 0.08, points = [], seed = 101;
-        function build(name) {
-          const rng = H.mulberry32(seed); points = [];
-          for (let i = 0; i < 26; i++) {
-            const x = -0.92 + (1.84 * i) / 25 + (rng() - 0.5) * 0.05;
-            const yt = name === 'fare' ? (-0.45 + 0.12 * Math.exp(1.45 * (x + 0.2))) : name === 'sine' ? (0.65 * Math.sin(Math.PI * x)) : (0.72 * x * x - 0.25 * x - 0.25);
-            points.push({ x, y: Math.max(-0.92, Math.min(0.92, yt + 0.14 * H.randNormal(rng))), isTrain: i % 4 !== 1 });
-          }
+        const BASE = [3, 4, 4, 5, 5, 5, 6, 7, 8], MAXV = 30;
+        let pts = [], dragIdx = -1, outV = 9;
+        const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+        function median(a) { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+        function mode(a) {
+          const c = new Map(); a.forEach(v => c.set(v, (c.get(v) || 0) + 1));
+          let best = 0, res = [];
+          c.forEach((n, v) => { if (n > best) { best = n; res = [v]; } else if (n === best) res.push(v); });
+          return best < 2 ? null : res.sort((x, y) => x - y);
         }
-        function solve(train, d, lam) {
-          const m = d + 1, A = Array.from({ length: m }, () => Array(m).fill(0)), b = Array(m).fill(0);
-          for (const p of train) {
-            const phi = [1]; for (let k = 1; k <= d; k++) phi.push(phi[k - 1] * p.x);
-            for (let i = 0; i < m; i++) { b[i] += phi[i] * p.y; for (let j = 0; j < m; j++) A[i][j] += phi[i] * phi[j]; }
-          }
-          for (let i = 1; i < m; i++) A[i][i] += lam; A[0][0] += 1e-6;
-          const aug = A.map((r, i) => [...r, b[i]]);
-          for (let c = 0; c < m; c++) {
-            let piv = c; for (let r = c + 1; r < m; r++) if (Math.abs(aug[r][c]) > Math.abs(aug[piv][c])) piv = r;
-            [aug[c], aug[piv]] = [aug[piv], aug[c]];
-            const div = aug[c][c] || 1e-9; for (let j = c; j <= m; j++) aug[c][j] /= div;
-            for (let r = 0; r < m; r++) if (r !== c) { const f = aug[r][c]; for (let j = c; j <= m; j++) aug[r][j] -= f * aug[c][j]; }
-          }
-          return aug.map(r => r[m]);
-        }
-        const evalP = (w, x) => w.reduce((acc, wi, i) => acc + wi * Math.pow(x, i), 0);
+        function reset() { pts = BASE.map(v => ({ v })); outV = 9; render(); }
+        function sendOutlier() { outV = 27; render(); }
         function render() {
-          const tr = points.filter(p => p.isTrain), te = points.filter(p => !p.isTrain), w = solve(tr, degree, lambda);
-          const mse = a => a.length ? a.reduce((s, p) => s + (p.y - evalP(w, p.x)) ** 2, 0) / a.length : 0;
-          const trE = Math.sqrt(mse(tr)), teE = Math.sqrt(mse(te));
-          const my = tr.reduce((s, p) => s + p.y, 0) / (tr.length || 1);
-          const tot = tr.reduce((s, p) => s + (p.y - my) ** 2, 0) || 1;
-          const r2 = 1 - (mse(tr) * tr.length) / tot;
-          document.getElementById('lab2-trmse').textContent = trE.toFixed(3);
-          document.getElementById('lab2-termse').textContent = teE.toFixed(3);
-          document.getElementById('lab2-r2').textContent = r2.toFixed(3);
-          document.getElementById('lab2-n').textContent = `${tr.length}/${te.length}`;
-          document.getElementById('lab2-deg-val').textContent = degree;
-          document.getElementById('lab2-lam-val').textContent = lambda.toFixed(2);
-          const pal = H.getPalette(), diag = document.getElementById('lab2-diag');
-          if (degree === 1 && trE > 0.22) { diag.textContent = 'Underfitting (Bias)'; diag.style.color = pal.gold; }
-          else if (teE > trE * 1.48 && degree >= 4 && lambda < 0.25) { diag.textContent = 'Overfitting (Variance)'; diag.style.color = pal.coral; }
-          else { diag.textContent = 'Balanced Fit'; diag.style.color = pal.green; }
+          const pal = H.getPalette();
+          const core = pts.map(p => Math.round(p.v)), all = core.concat([Math.round(outV)]);
+          const m = mean(all), md = median(all), mo = mode(all);
+          const m0 = mean(BASE), md0 = median(BASE), mo0 = mode(BASE);
+          const moTxt = mo ? mo.join(', ') : 'none', mo0Txt = mo0 ? mo0.join(', ') : 'none';
+          document.getElementById('lab2-mean').textContent = m.toFixed(1);
+          document.getElementById('lab2-med').textContent = md.toFixed(1);
+          document.getElementById('lab2-mode').textContent = moTxt;
+          document.getElementById('lab2-out').textContent = Math.round(outV);
+          const dM = m - m0, dMd = md - md0;
+          const lead = Math.abs(dM) >= Math.abs(dMd) + 0.2 ? 'The mean followed the outlier; the other two hardly moved.' : 'All three are still sitting together.';
+          document.getElementById('lab2-verdict').textContent =
+            'Outlier at ' + Math.round(outV) + ' → mean ' + (dM >= 0 ? '+' : '−') + Math.abs(dM).toFixed(1) +
+            ' · median ' + (dMd >= 0 ? '+' : '−') + Math.abs(dMd).toFixed(1) +
+            ' · mode ' + (moTxt === mo0Txt ? 'unchanged' : 'now ' + moTxt) + '. ' + lead;
           const s = H.setupCanvas(document.getElementById('lab2-canvas')); if (!s) return;
-          const { ctx, w: cw, h: ch } = s, pad = { l: 24, r: 16, t: 16, b: 20 }, pw = cw - pad.l - pad.r, ph = ch - pad.t - pad.b;
-          const X = x => pad.l + ((x + 1) / 2) * pw, Y = y => pad.t + ((1 - y) / 2) * ph;
-          ctx.strokeStyle = pal.grid;
-          for (let v = -0.5; v <= 0.5; v += 0.5) {
-            ctx.beginPath(); ctx.moveTo(pad.l, Y(v)); ctx.lineTo(cw - pad.r, Y(v)); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(X(v), pad.t); ctx.lineTo(X(v), ch - pad.b); ctx.stroke();
+          const { ctx, w, h } = s, padL = 22, padR = 16, axisY = h - 50, pw = w - padL - padR;
+          const X = v => padL + (Math.min(MAXV, Math.max(0, v)) / MAXV) * pw;
+          ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(padL, axisY); ctx.lineTo(w - padR, axisY); ctx.stroke();
+          ctx.font = '9px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
+          for (let v = 0; v <= MAXV; v += 5) {
+            ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(X(v), axisY - 4); ctx.lineTo(X(v), axisY + 4); ctx.stroke();
+            ctx.fillStyle = pal.sub; ctx.fillText(String(v), X(v), axisY + 16);
           }
-          ctx.strokeStyle = pal.axis; ctx.strokeRect(pad.l, pad.t, pw, ph);
-          ctx.save(); ctx.beginPath(); ctx.rect(pad.l, pad.t, pw, ph); ctx.clip();
-          ctx.strokeStyle = pal.green; ctx.lineWidth = 2.4; ctx.beginPath();
-          for (let i = 0; i <= 120; i++) { const x = -1 + (2 * i) / 120, y = evalP(w, x); i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); }
-          ctx.stroke(); ctx.restore();
-          for (const p of points) {
-            ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), p.isTrain ? 4 : 4.3, 0, Math.PI * 2);
-            if (p.isTrain) { ctx.fillStyle = pal.text; ctx.fill(); }
-            else { ctx.fillStyle = pal.isNight ? '#071114' : '#FAF7F0'; ctx.fill(); ctx.strokeStyle = pal.gold; ctx.lineWidth = 2; ctx.stroke(); }
-          }
+          const lanes = [{ y: 20, val: m, col: pal.green, name: 'mean' }, { y: 45, val: md, col: pal.gold, name: 'median' }, { y: 70, val: mo ? mo[0] : null, col: pal.coral, name: 'mode' }];
+          lanes.forEach(l => {
+            if (l.val === null) return;
+            ctx.save(); ctx.setLineDash([3, 3]); ctx.globalAlpha = 0.75; ctx.strokeStyle = l.col; ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.moveTo(X(l.val), l.y + 8); ctx.lineTo(X(l.val), axisY - 9); ctx.stroke(); ctx.restore();
+            ctx.fillStyle = l.col; ctx.beginPath();
+            ctx.moveTo(X(l.val), l.y + 8); ctx.lineTo(X(l.val) - 4, l.y + 1); ctx.lineTo(X(l.val) + 4, l.y + 1); ctx.closePath(); ctx.fill();
+            ctx.textAlign = 'left'; ctx.font = '600 9.5px "JetBrains Mono",monospace';
+            const label = l.name + ' ' + l.val.toFixed(1);
+            const tx = Math.min(w - padR - ctx.measureText(label).width - 2, X(l.val) + 7);
+            ctx.fillText(label, tx, l.y + 5);
+          });
+          const groups = new Map();
+          all.forEach((v, i) => { if (!groups.has(v)) groups.set(v, []); groups.get(v).push(i); });
+          all.forEach((v, i) => {
+            const stack = groups.get(v).indexOf(i), isOut = i === all.length - 1;
+            const cy = axisY - 11 - stack * 11;
+            ctx.beginPath(); ctx.arc(X(v), cy, isOut ? 5.6 : 4.6, 0, Math.PI * 2);
+            if (isOut) {
+              ctx.globalAlpha = 0.22; ctx.fillStyle = pal.coral; ctx.fill(); ctx.globalAlpha = 1;
+              ctx.strokeStyle = pal.coral; ctx.lineWidth = 2; ctx.stroke();
+            } else { ctx.fillStyle = pal.green; ctx.fill(); }
+          });
+          ctx.textAlign = 'right'; ctx.fillStyle = pal.sub; ctx.font = '9px "JetBrains Mono",monospace';
+          ctx.fillText('drag any dot', w - padR, 11);
+        }
+        function toVal(e) {
+          const r = document.getElementById('lab2-canvas').getBoundingClientRect();
+          return ((e.clientX - r.left) - 22) / (r.width - 38) * MAXV;
         }
         return {
           init() {
-            build(preset);
-            const deg = document.getElementById('lab2-deg'), lam = document.getElementById('lab2-lam'), cv = document.getElementById('lab2-canvas');
-            deg?.addEventListener('input', () => { degree = Number(deg.value); render(); });
-            lam?.addEventListener('input', () => { const v = Number(lam.value); lambda = v === 0 ? 0 : Number((Math.pow(v, 2.1) * 0.45).toFixed(3)); render(); });
-            if (lam) { const v = Number(lam.value); lambda = Number((Math.pow(v, 2.1) * 0.45).toFixed(3)); }
+            reset();
+            const cv = document.getElementById('lab2-canvas');
             cv?.addEventListener('pointerdown', e => {
-              const r = cv.getBoundingClientRect(), pad = { l: 24, r: 16, t: 16, b: 20 };
-              const nx = ((e.clientX - r.left - pad.l) / (r.width - pad.l - pad.r)) * 2 - 1;
-              const ny = 1 - ((e.clientY - r.top - pad.t) / (r.height - pad.t - pad.b)) * 2;
-              if (nx >= -1 && nx <= 1 && ny >= -1 && ny <= 1) { points.push({ x: nx, y: ny, isTrain: points.length % 4 !== 1 }); render(); }
+              const v = toVal(e); let best = -1, bd = 3.2;
+              pts.forEach((p, i) => { const d = Math.abs(p.v - v); if (d < bd) { bd = d; best = i; } });
+              if (Math.abs(outV - v) <= bd) dragIdx = pts.length; else if (best >= 0) dragIdx = best;
+              if (dragIdx >= 0) cv.setPointerCapture(e.pointerId);
             });
-            render();
+            cv?.addEventListener('pointermove', e => {
+              if (dragIdx < 0) return;
+              const v = Math.max(0, Math.min(MAXV, Math.round(toVal(e))));
+              if (dragIdx === pts.length) outV = v; else pts[dragIdx].v = v;
+              render();
+            });
+            const end = () => { dragIdx = -1; };
+            cv?.addEventListener('pointerup', end); cv?.addEventListener('pointercancel', end);
           },
-          render,
-          loadPreset(name, btn) {
-            preset = name; seed += 5; build(name);
-            document.querySelectorAll('#lab2-presets [aria-pressed]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-            if (btn) btn.setAttribute('aria-pressed', 'true'); render();
-          },
-          resetCurrent() { seed += 11; build(preset); render(); }
-        };
-      })();
-
-      // EXP 03: K-Means Clustering & Live Elbow
-      window.Lab3 = (function () {
-        const sets = [{ k: 'blobs', lbl: 'Dataset: Retail Blobs' }, { k: 'tiers', lbl: 'Dataset: 4 Spend Tiers' }, { k: 'skew', lbl: 'Dataset: Skewed Anisotropic' }];
-        let ds = 0, k = 3, pts = [], cents = [], iter = 0, done = false, elbow = [], seed = 77;
-        function makeData() {
-          const rng = H.mulberry32(seed), key = sets[ds].k; pts = [];
-          const cs = key === 'blobs' ? [[.24,.28],[.76,.26],[.5,.78]] : key === 'tiers' ? [[.22,.22],[.78,.24],[.24,.76],[.76,.78]] : [[.3,.35],[.68,.68],[.55,.28]];
-          for (let i = 0; i < 90; i++) {
-            const c = cs[i % cs.length];
-            let dx = H.randNormal(rng) * (key === 'skew' ? .14 : .095), dy = H.randNormal(rng) * (key === 'skew' ? .06 : .095);
-            if (key === 'skew') { const rx = dx * .85 - dy * .5; dy = dx * .5 + dy * .85; dx = rx; }
-            pts.push({ x: Math.min(.95, Math.max(.05, c[0] + dx)), y: Math.min(.95, Math.max(.05, c[1] + dy)), c: 0 });
-          }
-          const cl = pts.map(p => ({ ...p })); elbow = [];
-          for (let kk = 1; kk <= 6; kk++) {
-            const cc = initC(kk, 900 + kk); let iner = 0;
-            for (let it = 0; it < 18; it++) { const r = assign(cl, cc); iner = r.iner; update(cl, cc); if (!r.chg && it) break; }
-            elbow.push({ k: kk, iner });
-          }
-        }
-        function assign(pArr, cArr) {
-          let chg = 0, iner = 0;
-          for (const p of pArr) {
-            let b = 0, bd = Infinity;
-            for (let i = 0; i < cArr.length; i++) { const d = (p.x - cArr[i].x) ** 2 + (p.y - cArr[i].y) ** 2; if (d < bd) { bd = d; b = i; } }
-            if (p.c !== b) { p.c = b; chg++; } iner += bd;
-          }
-          return { chg, iner };
-        }
-        function update(pArr, cArr) {
-          const s = cArr.map(() => ({ x: 0, y: 0, n: 0 }));
-          for (const p of pArr) { s[p.c].x += p.x; s[p.c].y += p.y; s[p.c].n++; }
-          cArr.forEach((c, i) => { if (s[i].n) { c.x = s[i].x / s[i].n; c.y = s[i].y / s[i].n; } });
-        }
-        function initC(kk, sd) {
-          const rng = H.mulberry32(sd || (seed + kk * 31)), u = new Set(), res = [];
-          while (res.length < kk && u.size < pts.length) { const idx = Math.floor(rng() * pts.length); if (!u.has(idx)) { u.add(idx); res.push({ x: pts[idx].x, y: pts[idx].y }); } }
-          return res;
-        }
-        function reseed() { seed += 13; cents = initC(k, seed); iter = 0; done = false; assign(pts, cents); }
-        function step() { if (done) return; update(pts, cents); const r = assign(pts, cents); iter++; if (!r.chg) done = true; render(); }
-        function converge() { let g = 0; while (!done && g++ < 25) { update(pts, cents); const r = assign(pts, cents); iter++; if (!r.chg) done = true; } render(); }
-        function render() {
-          const pal = H.getPalette(), cols = [pal.green, pal.gold, pal.sky, pal.coral, '#A78BFA', '#F472B6'];
-          let iner = 0; for (const p of pts) { const c = cents[p.c]; if (c) iner += (p.x - c.x) ** 2 + (p.y - c.y) ** 2; }
-          document.getElementById('lab3-iter').textContent = iter;
-          document.getElementById('lab3-inertia').textContent = iner.toFixed(2);
-          document.getElementById('lab3-k-read').textContent = k;
-          document.getElementById('lab3-k-val').textContent = `k = ${k}`;
-          document.getElementById('lab3-status').textContent = done ? 'Converged' : 'Iterating';
-          document.getElementById('lab3-ds-btn').textContent = sets[ds].lbl;
-          const svg = document.getElementById('lab3-elbow');
-          if (svg && elbow.length) {
-            const mx = Math.max(...elbow.map(e => e.iner)), mn = Math.min(...elbow.map(e => e.iner)), sp = mx - mn || 1;
-            const X = kk => 12 + ((kk - 1) / 5) * 116, Y = v => 50 - ((v - mn) / sp) * 38;
-            const cur = elbow.find(e => e.k === k) || elbow[0];
-            svg.innerHTML = `<polyline fill="none" stroke="${pal.green}" stroke-width="1.8" points="${elbow.map(e => `${X(e.k).toFixed(1)},${Y(e.iner).toFixed(1)}`).join(' ')}" />` +
-              elbow.map(e => `<circle cx="${X(e.k).toFixed(1)}" cy="${Y(e.iner).toFixed(1)}" r="${e.k===k?4.2:2.3}" fill="${e.k===k?pal.gold:pal.green}" />`).join('') +
-              `<text x="${X(cur.k).toFixed(1)}" y="60" text-anchor="middle" fill="${pal.sub}" font-size="8" font-family="JetBrains Mono">k=${k}</text>`;
-          }
-          const s = H.setupCanvas(document.getElementById('lab3-canvas')); if (!s) return;
-          const { ctx, w, h } = s, pad = 16, pw = w - 32, ph = h - 32, X = v => pad + v * pw, Y = v => pad + (1 - v) * ph;
-          ctx.strokeStyle = pal.grid;
-          for (let g = .25; g < 1; g += .25) { ctx.beginPath(); ctx.moveTo(pad, Y(g)); ctx.lineTo(w - pad, Y(g)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(g), pad); ctx.lineTo(X(g), h - pad); ctx.stroke(); }
-          for (const p of pts) {
-            const c = cents[p.c]; if (!c) continue;
-            ctx.save(); ctx.strokeStyle = cols[p.c % cols.length]; ctx.globalAlpha = .22; ctx.beginPath(); ctx.moveTo(X(p.x), Y(p.y)); ctx.lineTo(X(c.x), Y(c.y)); ctx.stroke(); ctx.restore();
-            ctx.fillStyle = cols[p.c % cols.length]; ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), 3.6, 0, Math.PI * 2); ctx.fill();
-          }
-          cents.forEach((c, i) => {
-            const col = cols[i % cols.length], cx = X(c.x), cy = Y(c.y);
-            ctx.fillStyle = pal.isNight ? '#071114' : '#FAF7F0'; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(cx - 4.5, cy); ctx.lineTo(cx + 4.5, cy); ctx.moveTo(cx, cy - 4.5); ctx.lineTo(cx, cy + 4.5); ctx.stroke();
-          });
-        }
-        return {
-          init() { makeData(); reseed(); converge(); document.getElementById('lab3-k')?.addEventListener('input', e => { k = Number(e.target.value); reseed(); converge(); }); },
-          render, step, converge, reseed() { reseed(); render(); },
-          nextDataset() { ds = (ds + 1) % sets.length; seed += 23; makeData(); reseed(); converge(); }
+          render, reset, sendOutlier
         };
       })();
     })();
@@ -1769,114 +1678,163 @@ html[data-theme="night"] .skill-filter.is-active {
       'use strict';
       const H = window.LabHelpers;
 
-      // EXP 04: Correlation, Outlier Leverage & Theil-Sen Robust Fit
-      window.Lab4 = (function () {
+      // EXP 03: Quartiles & Box Plot
+      window.Lab3 = (function () {
+        const BASE = [12, 22, 26, 31, 34, 38, 42, 47, 53, 61, 74], MAXV = 100;
         let pts = [], dragIdx = -1;
-        function makePreset(name) {
-          if (name === 'anscombe3') {
-            pts = [[10,7.46],[8,6.77],[9,7.11],[11,7.81],[14,8.84],[6,6.08],[4,5.39],[12,8.15],[7,6.42],[5,5.73],[13,12.74]]
-              .map(([x, y]) => ({ x: (x - 3) / 13 * 8 + 1, y: (y - 4) / 10 * 8 + 1 }));
-          } else if (name === 'coffee') {
-            const rng = H.mulberry32(33); pts = [];
-            for (let i = 0; i < 16; i++) { const x = 1.2 + i * .48; pts.push({ x, y: Math.min(9.2, Math.max(.8, 2.0 + .68 * x + .45 * H.randNormal(rng))) }); }
-            pts.push({ x: 8.8, y: 1.5 }); // draggable outlier
-          } else {
-            const rng = H.mulberry32(99); pts = [];
-            for (let i = 0; i < 16; i++) pts.push({ x: 2.5 + 3.8 * rng(), y: 3.0 + 3.4 * rng() });
-            pts.push({ x: 8.9, y: 8.9 });
-          }
+        function quant(s, q) { const p = (s.length - 1) * q, lo = Math.floor(p), hi = Math.ceil(p); return s[lo] + (s[hi] - s[lo]) * (p - lo); }
+        function stats() {
+          const s = pts.map(p => p.v).sort((a, b) => a - b);
+          const q1 = quant(s, 0.25), q2 = quant(s, 0.5), q3 = quant(s, 0.75), iqr = q3 - q1;
+          const loF = q1 - 1.5 * iqr, hiF = q3 + 1.5 * iqr;
+          const inside = s.filter(v => v >= loF && v <= hiF);
+          return { s, q1, q2, q3, iqr, wLo: inside.length ? inside[0] : q1, wHi: inside.length ? inside[inside.length - 1] : q3, outl: s.filter(v => v < loF || v > hiF) };
         }
-        function pearson(arr) {
-          const n = arr.length, mx = arr.reduce((s, p) => s + p.x, 0) / n, my = arr.reduce((s, p) => s + p.y, 0) / n;
-          let num = 0, dx = 0, dy = 0;
-          for (const p of arr) { const a = p.x - mx, b = p.y - my; num += a * b; dx += a * a; dy += b * b; }
-          return (dx && dy) ? num / Math.sqrt(dx * dy) : 0;
-        }
-        function ranks(vals) {
-          const idx = vals.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v), out = Array(vals.length);
-          for (let i = 0; i < idx.length;) {
-            let j = i; while (j + 1 < idx.length && idx[j + 1].v === idx[i].v) j++;
-            const avg = (i + j) / 2 + 1; for (let k = i; k <= j; k++) out[idx[k].i] = avg; i = j + 1;
-          }
-          return out;
-        }
-        function spearman(arr) {
-          const rx = ranks(arr.map(p => p.x)), ry = ranks(arr.map(p => p.y));
-          return pearson(rx.map((x, i) => ({ x, y: ry[i] })));
-        }
-        function ols(arr) {
-          const n = arr.length, mx = arr.reduce((s, p) => s + p.x, 0) / n, my = arr.reduce((s, p) => s + p.y, 0) / n;
-          let num = 0, den = 0; for (const p of arr) { num += (p.x - mx) * (p.y - my); den += (p.x - mx) ** 2; }
-          const m = den ? num / den : 0; return { m, b: my - m * mx };
-        }
-        const median = a => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y), mid = Math.floor(s.length / 2); return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2; };
-        function theilSen(arr) {
-          const slopes = [];
-          for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) {
-            const dx = arr[j].x - arr[i].x; if (Math.abs(dx) > 1e-4) slopes.push((arr[j].y - arr[i].y) / dx);
-          }
-          const m = median(slopes), b = median(arr.map(p => p.y - m * p.x));
-          return { m, b };
-        }
+        function reset() { pts = BASE.map(v => ({ v })); render(); }
+        function addOutlier() { pts[pts.length - 1].v = 96; render(); }
         function render() {
-          const r = pearson(pts), rho = spearman(pts), fitO = ols(pts), fitT = theilSen(pts), pal = H.getPalette();
-          document.getElementById('lab4-pearson').textContent = (r >= 0 ? '+' : '') + r.toFixed(2);
-          document.getElementById('lab4-spearman').textContent = (rho >= 0 ? '+' : '') + rho.toFixed(2);
-          document.getElementById('lab4-ols').textContent = fitO.m.toFixed(2);
-          document.getElementById('lab4-ts').textContent = fitT.m.toFixed(2);
-          const gap = Math.abs(r - rho), v = document.getElementById('lab4-verdict');
-          v.textContent = gap > 0.18
-            ? `Outlier divergence! |r − ρ| = ${gap.toFixed(2)} — Theil–Sen slope (${fitT.m.toFixed(2)}) resists leverage while OLS (${fitO.m.toFixed(2)}) tilts.`
-            : `Low leverage distortion (|r − ρ| = ${gap.toFixed(2)}) — OLS and Theil–Sen closely agree. Try dragging the gold dot far away!`;
-
-          const s = H.setupCanvas(document.getElementById('lab4-canvas')); if (!s) return;
-          const { ctx, w, h } = s, pad = 20, pw = w - 40, ph = h - 40;
-          const X = x => pad + (x / 10) * pw, Y = y => pad + (1 - y / 10) * ph;
-          ctx.strokeStyle = pal.grid;
-          for (let g = 2; g <= 8; g += 2) { ctx.beginPath(); ctx.moveTo(pad, Y(g)); ctx.lineTo(w - pad, Y(g)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(X(g), pad); ctx.lineTo(X(g), h - pad); ctx.stroke(); }
-          ctx.strokeStyle = pal.axis; ctx.strokeRect(pad, pad, pw, ph);
-
-          ctx.save(); ctx.beginPath(); ctx.rect(pad, pad, pw, ph); ctx.clip();
-          ctx.strokeStyle = pal.green; ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.moveTo(X(0), Y(fitO.b)); ctx.lineTo(X(10), Y(fitO.m * 10 + fitO.b)); ctx.stroke();
-          ctx.setLineDash([5, 4]); ctx.strokeStyle = pal.gold; ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.moveTo(X(0), Y(fitT.b)); ctx.lineTo(X(10), Y(fitT.m * 10 + fitT.b)); ctx.stroke();
-          ctx.restore();
-
-          pts.forEach((p, idx) => {
-            const isOut = idx === pts.length - 1, px = X(p.x), py = Y(p.y);
-            if (isOut) { ctx.save(); ctx.strokeStyle = pal.gold; ctx.globalAlpha = .38; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(px, py, 10, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
-            ctx.fillStyle = isOut ? pal.gold : pal.text;
-            ctx.beginPath(); ctx.arc(px, py, isOut ? 5.2 : 3.8, 0, Math.PI * 2); ctx.fill();
+          const pal = H.getPalette(), st = stats();
+          document.getElementById('lab3-q1').textContent = st.q1.toFixed(1);
+          document.getElementById('lab3-med').textContent = st.q2.toFixed(1);
+          document.getElementById('lab3-q3').textContent = st.q3.toFixed(1);
+          document.getElementById('lab3-iqr').textContent = st.iqr.toFixed(1);
+          document.getElementById('lab3-verdict').textContent =
+            'Whiskers ' + st.wLo.toFixed(0) + '–' + st.wHi.toFixed(0) + ' · ' +
+            (st.outl.length ? st.outl.length + ' point' + (st.outl.length > 1 ? 's' : '') + ' beyond 1.5×IQR flagged' : 'no point sits beyond 1.5×IQR');
+          const s = H.setupCanvas(document.getElementById('lab3-canvas')); if (!s) return;
+          const { ctx, w, h } = s, padL = 22, padR = 16, pw = w - padL - padR;
+          const X = v => padL + (Math.min(MAXV, Math.max(0, v)) / MAXV) * pw;
+          const axisY = h - 26, boxTop = 40, boxBot = 82, mid = (boxTop + boxBot) / 2;
+          ctx.font = '9px "JetBrains Mono",monospace';
+          // axis + ticks
+          ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(padL, axisY); ctx.lineTo(w - padR, axisY); ctx.stroke();
+          ctx.textAlign = 'center';
+          for (let v = 0; v <= MAXV; v += 20) {
+            ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(X(v), axisY - 4); ctx.lineTo(X(v), axisY + 4); ctx.stroke();
+            ctx.fillStyle = pal.sub; ctx.fillText(String(v), X(v), axisY + 15);
+          }
+          // whisker line + caps
+          ctx.strokeStyle = pal.sub; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(X(st.wLo), mid); ctx.lineTo(X(st.wHi), mid); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(X(st.wLo), mid - 7); ctx.lineTo(X(st.wLo), mid + 7); ctx.moveTo(X(st.wHi), mid - 7); ctx.lineTo(X(st.wHi), mid + 7); ctx.stroke();
+          // box
+          const bx = X(st.q1), bw = Math.max(2, X(st.q3) - X(st.q1));
+          ctx.save(); ctx.globalAlpha = 0.16; ctx.fillStyle = pal.green; ctx.fillRect(bx, boxTop, bw, boxBot - boxTop); ctx.restore();
+          ctx.strokeStyle = pal.green; ctx.lineWidth = 1.8; ctx.strokeRect(bx, boxTop, bw, boxBot - boxTop);
+          // median
+          ctx.strokeStyle = pal.gold; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(X(st.q2), boxTop); ctx.lineTo(X(st.q2), boxBot); ctx.stroke();
+          // numbers beside each part
+          ctx.fillStyle = pal.gold; ctx.textAlign = 'center'; ctx.font = '600 9.5px "JetBrains Mono",monospace';
+          ctx.fillText('med ' + st.q2.toFixed(1), Math.min(w - padR - 20, Math.max(padL + 20, X(st.q2))), boxTop - 7);
+          ctx.fillStyle = pal.green; ctx.textAlign = 'left';
+          ctx.fillText('Q1 ' + st.q1.toFixed(1), Math.max(padL, bx - 2), boxBot + 14);
+          ctx.textAlign = 'right';
+          ctx.fillText('Q3 ' + st.q3.toFixed(1), Math.min(w - padR, bx + bw + 2), boxBot + 14);
+          ctx.fillStyle = pal.sub; ctx.textAlign = 'left'; ctx.font = '9px "JetBrains Mono",monospace';
+          ctx.fillText('whisker ' + st.wLo.toFixed(0), Math.max(padL, X(st.wLo) - 2), boxBot + 27);
+          ctx.textAlign = 'right';
+          ctx.fillText(st.wHi.toFixed(0), Math.min(w - padR, X(st.wHi) + 2), boxBot + 27);
+          ctx.textAlign = 'right'; ctx.fillStyle = pal.coral;
+          ctx.fillText('IQR ' + st.iqr.toFixed(1), w - padR, 12);
+          // dot strip
+          const groups = new Map();
+          pts.forEach((p, i) => { const v = Math.round(p.v); if (!groups.has(v)) groups.set(v, []); groups.get(v).push(i); });
+          pts.forEach((p, i) => {
+            const v = Math.round(p.v), stack = groups.get(v).indexOf(i), isOut = v < st.wLo - 0.5 || v > st.wHi + 0.5;
+            const cy = axisY - 12 - stack * 10;
+            ctx.beginPath(); ctx.arc(X(p.v), cy, 4.6, 0, Math.PI * 2);
+            if (isOut) { ctx.strokeStyle = pal.coral; ctx.lineWidth = 2; ctx.globalAlpha = 0.25; ctx.fillStyle = pal.coral; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke(); }
+            else { ctx.fillStyle = pal.green; ctx.fill(); }
           });
+          ctx.textAlign = 'right'; ctx.fillStyle = pal.sub; ctx.font = '9px "JetBrains Mono",monospace';
+          ctx.fillText('drag any dot · ringed dot = outlier', w - padR, h - 3);
+        }
+        function toVal(e) {
+          const r = document.getElementById('lab3-canvas').getBoundingClientRect();
+          return ((e.clientX - r.left) - 22) / (r.width - 38) * MAXV;
         }
         return {
           init() {
-            makePreset('anscombe3');
-            const cv = document.getElementById('lab4-canvas');
-            const toData = e => {
-              const r = cv.getBoundingClientRect(), pad = 20;
-              return { x: Math.min(9.8, Math.max(.2, ((e.clientX - r.left - pad) / (r.width - 40)) * 10)), y: Math.min(9.8, Math.max(.2, (1 - (e.clientY - r.top - pad) / (r.height - 40)) * 10)), rect: r };
-            };
+            reset();
+            const cv = document.getElementById('lab3-canvas');
             cv?.addEventListener('pointerdown', e => {
-              const d = toData(e); let best = -1, bd = 1e9;
-              pts.forEach((p, i) => { const dist = Math.hypot(p.x - d.x, p.y - d.y); if (dist < 1.1 && dist < bd) { bd = dist; best = i; } });
+              const v = toVal(e); let best = -1, bd = 4.5;
+              pts.forEach((p, i) => { const d = Math.abs(p.v - v); if (d < bd) { bd = d; best = i; } });
               if (best >= 0) { dragIdx = best; cv.setPointerCapture(e.pointerId); }
             });
-            cv?.addEventListener('pointermove', e => { if (dragIdx < 0) return; const d = toData(e); pts[dragIdx].x = d.x; pts[dragIdx].y = d.y; render(); });
+            cv?.addEventListener('pointermove', e => {
+              if (dragIdx < 0) return;
+              pts[dragIdx].v = Math.max(0, Math.min(MAXV, Math.round(toVal(e))));
+              render();
+            });
             const end = () => { dragIdx = -1; };
             cv?.addEventListener('pointerup', end); cv?.addEventListener('pointercancel', end);
-            render();
           },
-          render,
-          loadPreset(name, btn) {
-            makePreset(name);
-            document.querySelectorAll('#lab4-presets [aria-pressed]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-            if (btn) btn.setAttribute('aria-pressed', 'true'); render();
-          }
+          render, reset, addOutlier
         };
       })();
+    })();
+  </script>  <script>
+    (function () {
+      'use strict';
+      const H = window.LabHelpers;
 
+      // EXP 04: Same Mean, Different Spread
+      window.Lab4 = (function () {
+        const A = [38, 44, 47, 49, 50, 51, 53, 56, 62];
+        const DOM = [15, 85];
+        let k = 1.6;
+        const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+        const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) * (v - m), 0) / a.length); };
+        function spreadB() { const m = mean(A); return A.map(v => m + k * (v - m)); }
+        function setSpread(v) { k = v; const el = document.getElementById('lab4-spread'); if (el) el.value = String(v); render(); }
+        function render() {
+          const pal = H.getPalette(), B = spreadB();
+          const ma = mean(A), mb = mean(B), sa = sd(A), sb = sd(B);
+          document.getElementById('lab4-ma').textContent = ma.toFixed(1);
+          document.getElementById('lab4-mb').textContent = mb.toFixed(1);
+          document.getElementById('lab4-sda').textContent = sa.toFixed(1);
+          document.getElementById('lab4-sdb').textContent = sb.toFixed(1);
+          document.getElementById('lab4-spread-val').textContent = k.toFixed(2) + '×';
+          document.getElementById('lab4-verdict').textContent =
+            'Both means read ' + ma.toFixed(1) + '. Only the spread moved: SD ' + sa.toFixed(1) + ' → ' + sb.toFixed(1) + '.';
+          const s = H.setupCanvas(document.getElementById('lab4-canvas')); if (!s) return;
+          const { ctx, w, h } = s, padL = 26, padR = 14, pw = w - padL - padR;
+          const X = v => padL + ((Math.min(DOM[1], Math.max(DOM[0], v)) - DOM[0]) / (DOM[1] - DOM[0])) * pw;
+          const rowA = 52, rowB = h - 42;
+          ctx.font = '9px "JetBrains Mono",monospace';
+          [[rowA, 'A', pal.green, A], [rowB, 'B', pal.gold, B]].forEach(([y, tag, col, data]) => {
+            ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+            ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.font = '600 10px "JetBrains Mono",monospace';
+            ctx.fillText(tag, 6, y + 3.5);
+            const groups = new Map();
+            data.forEach((v, i) => { const key = Math.round(v); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(i); });
+            data.forEach((v, i) => {
+              const stack = groups.get(Math.round(v)).indexOf(i), cy = y - 10 - stack * 10;
+              ctx.beginPath(); ctx.arc(X(v), cy, 4.4, 0, Math.PI * 2);
+              ctx.fillStyle = col; ctx.fill();
+            });
+          });
+          // shared mean line through both rows
+          ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.green; ctx.globalAlpha = 0.8; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(X(ma), 26); ctx.lineTo(X(ma), h - 16); ctx.stroke(); ctx.restore();
+          ctx.fillStyle = pal.green; ctx.textAlign = 'center'; ctx.font = '600 9.5px "JetBrains Mono",monospace';
+          ctx.fillText('mean ' + ma.toFixed(1), Math.min(w - padR - 24, Math.max(padL + 24, X(ma))), 18);
+          // axis ticks
+          ctx.font = '9px "JetBrains Mono",monospace'; ctx.fillStyle = pal.sub; ctx.textAlign = 'center';
+          for (let v = 20; v <= 80; v += 10) ctx.fillText(String(v), X(v), h - 4);
+        }
+        return {
+          init() {
+            render();
+            document.getElementById('lab4-spread')?.addEventListener('input', e => { k = Number(e.target.value); render(); });
+          },
+          render, setSpread
+        };
+      })();
       window.redrawAllLabs = function () {
         window.Lab1?.render(); window.Lab2?.render(); window.Lab3?.render(); window.Lab4?.render();
       };
