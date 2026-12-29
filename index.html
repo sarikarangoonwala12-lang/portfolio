@@ -653,23 +653,23 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         <p class="text-sm sm:text-base leading-relaxed text-current max-w-3xl" id="brief-what"></p>
       </div>
       <div>
-        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">database</span><span>02. The data</span></h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Source</div><p class="text-sm leading-relaxed text-current" id="brief-data-source"></p></div>
-          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Rows</div><p class="text-sm leading-relaxed text-current" id="brief-data-rows"></p></div>
-          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Columns</div><p class="text-sm leading-relaxed text-current" id="brief-data-cols"></p></div>
-          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Target</div><p class="text-sm leading-relaxed text-current" id="brief-data-target"></p></div>
-          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)] sm:col-span-2"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">What was messy</div><p class="text-sm leading-relaxed text-current" id="brief-data-messy"></p></div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">database</span><span>02. The data</span></h4>
+        <div class="rounded-xl border border-[var(--border-color)] overflow-hidden divide-y divide-[var(--border-color)]">
+          <div class="grid grid-cols-[86px_1fr] sm:grid-cols-[118px_1fr] gap-3 px-4 py-2.5" data-cell><span class="text-[10px] font-mono uppercase tracking-wider theme-text-sub pt-0.5">Source</span><p class="text-xs sm:text-sm leading-snug text-current" id="brief-data-source"></p></div>
+          <div class="grid grid-cols-[86px_1fr] sm:grid-cols-[118px_1fr] gap-3 px-4 py-2.5" data-cell><span class="text-[10px] font-mono uppercase tracking-wider theme-text-sub pt-0.5">Rows</span><p class="text-xs sm:text-sm leading-snug text-current" id="brief-data-rows"></p></div>
+          <div class="grid grid-cols-[86px_1fr] sm:grid-cols-[118px_1fr] gap-3 px-4 py-2.5" data-cell><span class="text-[10px] font-mono uppercase tracking-wider theme-text-sub pt-0.5">Columns</span><p class="text-xs sm:text-sm leading-snug text-current" id="brief-data-cols"></p></div>
+          <div class="grid grid-cols-[86px_1fr] sm:grid-cols-[118px_1fr] gap-3 px-4 py-2.5" data-cell><span class="text-[10px] font-mono uppercase tracking-wider theme-text-sub pt-0.5">Target</span><p class="text-xs sm:text-sm leading-snug text-current" id="brief-data-target"></p></div>
+          <div class="grid grid-cols-[86px_1fr] sm:grid-cols-[118px_1fr] gap-3 px-4 py-2.5" data-cell><span class="text-[10px] font-mono uppercase tracking-wider theme-gold pt-0.5">Messy</span><p class="text-xs sm:text-sm leading-snug theme-text-sub" id="brief-data-messy"></p></div>
         </div>
       </div>
       <div>
         <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">route</span><span>03. How it was built</span></h4>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-gold mb-1.5">Step 1</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-1"></p></div>
-          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-gold mb-1.5">Step 2</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-2"></p></div>
-          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-green mb-1.5">Step 3</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-3"></p></div>
-          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-green mb-1.5">Step 4</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-4"></p></div>
-        </div>
+        <ol class="relative ml-1.5 pl-6 space-y-5 border-l border-[var(--border-color)]">
+          <li class="relative"><span class="absolute w-3 h-3 rounded-full" style="left:-30px;top:6px;background-color:var(--accent-green)"></span><div class="text-[10px] font-mono font-bold theme-green mb-0.5">Step 1</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-1"></p></li>
+          <li class="relative"><span class="absolute w-3 h-3 rounded-full" style="left:-30px;top:6px;background-color:var(--accent-gold)"></span><div class="text-[10px] font-mono font-bold theme-gold mb-0.5">Step 2</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-2"></p></li>
+          <li class="relative"><span class="absolute w-3 h-3 rounded-full" style="left:-30px;top:6px;background-color:var(--accent-green)"></span><div class="text-[10px] font-mono font-bold theme-green mb-0.5">Step 3</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-3"></p></li>
+          <li class="relative"><span class="absolute w-3 h-3 rounded-full" style="left:-30px;top:6px;background-color:var(--accent-gold)"></span><div class="text-[10px] font-mono font-bold theme-gold mb-0.5">Step 4</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-4"></p></li>
+        </ol>
       </div>
       <div>
         <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">insights</span><span>04. What came out</span></h4>
@@ -1230,9 +1230,9 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         document.getElementById('brief-company').textContent = d.company;
         document.getElementById('brief-category').textContent = d.category;
         document.getElementById('brief-what').innerHTML = briefStatLine(d.what);
-        const sourceField = document.getElementById('brief-data-source');
-        sourceField.closest('.p-4').classList.toggle('hidden', !d.data.source);
-        ['source', 'rows', 'cols', 'target', 'messy'].forEach(k => {
+        const srcCell = document.getElementById('brief-data-source').closest('[data-cell]');
+        if (srcCell) srcCell.classList.toggle('hidden', !d.data.source);
+        ['source','rows','cols','target','messy'].forEach(k => {
           document.getElementById('brief-data-' + k).textContent = d.data[k] || '';
         });
         d.steps.forEach((st, i) => document.getElementById('brief-step-' + (i + 1)).textContent = st);
