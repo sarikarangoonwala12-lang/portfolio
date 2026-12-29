@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" data-theme="day" lang="en">
+<html class="scroll-smooth" data-theme="night" lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -497,12 +497,11 @@ html[data-theme="night"] .skill-filter.is-active {
                 <div><span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">CURRENT ROLE</span><span class="font-['Fraunces'] text-2xl">MSc IT Student</span></div>
                 <div><span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">FOCUS</span><span class="font-['Fraunces'] text-2xl theme-gold">Data Science via SQL, Python &amp; Dashboards</span></div>
                 <div><span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">EXPERIENCE</span><span class="text-sm font-medium">2 internships • 4 live analytical apps</span></div>
-                <div><span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">BASED IN</span><span class="text-sm font-medium">Surat, India (Remote Ready)</span></div>
+                <div><span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">BASED IN</span><span class="text-sm font-medium">Surat, India</span></div>
                 <div>
                   <span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">EMAIL</span>
                   <div class="flex items-center gap-2 flex-wrap">
                     <a class="text-sm theme-green font-semibold underline hover:text-[var(--accent-gold)] break-all" href="mailto:prathamrangoon2007@gmail.com">prathamrangoon2007@gmail.com</a>
-                    <button aria-label="Copy email address" class="px-2 py-1 rounded-md theme-inner border border-[var(--border-color)] text-[10px] font-mono theme-text-sub hover:border-[var(--accent-green)] cursor-pointer" onclick="copyEmail(this)" type="button">copy</button>
                   </div>
                 </div>
               </div>
@@ -1064,7 +1063,7 @@ html[data-theme="night"] .skill-filter.is-active {
         applyTheme(cur === 'day' ? 'night' : 'day');
       };
 
-      let saved = 'day';
+      let saved = 'night';
       try { const s = localStorage.getItem('pratham-ds-theme'); if (s === 'day' || s === 'night') saved = s; } catch (e) {}
       applyTheme(saved);
 
