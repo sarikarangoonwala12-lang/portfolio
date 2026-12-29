@@ -1330,6 +1330,13 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
 
       const cmds = ['help','about','skills','projects','experience','education','certifications','achievements','github','linkedin','contact','joke','lab','whoami','clear'];
       const hist = []; let hIdx = -1;
+      const JOKES = [
+        'Why do Data Scientists use dark mode? Because light attracts bugs. 🐛',
+        'I spend more time debugging than coding. 😭 At this point, I should list Bug Detective as a skill.',
+        'Becoming a Data Scientist is my goal. Becoming a professional prompt engineer seems to be the training. 🤖',
+        "It works. I don't know why. I'm afraid to touch it now. 💀"
+      ];
+      let jokeIdx = 0;
 
       window.runCli = function (cmd) {
         const out = document.getElementById('cli-output'); if (!out) return;
@@ -1346,10 +1353,13 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
           education: '<div>Integrated MSc IT at SDJ International College, Surat (2025–2030).</div>',
           certifications: '<div>1. Tata Data Visualisation (Forage)<br>2. Kaggle Pandas Certificate<br>3. HackerRank SQL (Basic)</div>',
           achievements: '<div class="terminal-gold">🏆 1st Place – Game of Code, Inferno Tech Fest (60+ teams).</div>',
-          contact: '<div>Email: prathamrangoon2007@gmail.com | GitHub: github.com/Pratham719 | LinkedIn: linkedin.com/in/pratham-ds</div>',
-          joke: '<div>An SQL query walks into a bar, approaches two tables, and asks: "Mind if I join you?" 🪑</div>'
+          contact: '<div>Email: prathamrangoon2007@gmail.com | GitHub: github.com/Pratham719 | LinkedIn: linkedin.com/in/pratham-ds</div>'
         };
         let res = dict[c];
+        if (c === 'joke') {
+          if (jokeIdx < JOKES.length) { res = '<div>' + JOKES[jokeIdx] + '</div>'; jokeIdx++; }
+          else { res = '<div>Out of jokes here. The premium ones are available IRL. 😎</div>'; jokeIdx = 0; }
+        }
         if (c === 'lab') { document.getElementById('lab')?.scrollIntoView({ behavior: 'smooth' }); res = '<div class="terminal-prompt">Jumping to #lab...</div>'; }
         else if (c === 'github') { window.open('https://github.com/Pratham719', '_blank', 'noopener,noreferrer'); res = '<div class="terminal-prompt">Opened github.com/Pratham719</div>'; }
         else if (c === 'linkedin') { window.open('https://www.linkedin.com/in/pratham-ds', '_blank', 'noopener,noreferrer'); res = '<div class="terminal-prompt">Opened linkedin.com/in/pratham-ds</div>'; }
