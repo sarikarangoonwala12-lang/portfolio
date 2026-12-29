@@ -230,6 +230,13 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
 .cp-chart text{font-family:var(--mono);font-size:10px;fill:var(--muted)}
 </style>
   </style>
+<style id="restored-skills-section">
+/* inspector note */
+#skill-inspector { transition: opacity 200ms ease; }
+#skill-inspector .skill-inspector-body { transition: border-color 220ms ease; }
+#skill-inspector.is-live { border-color: var(--accent-gold) !important; }
+#skill-inspector-name { letter-spacing: 0.08em; }
+
 </style>
 </head><body class="antialiased">
   <header class="fixed top-0 left-0 w-full z-50 theme-header backdrop-blur-xl border-b transition-colors">
@@ -615,6 +622,12 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
 <p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Web App Delivery</p>
 </div>
 </div></div>
+<div class="w-full max-w-6xl mx-auto mb-8" id="skill-inspector" aria-live="polite">
+<div class="p-4 sm:p-5 rounded-xl theme-inner border border-[var(--border-color)] flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
+<span class="font-mono text-[11px] font-bold uppercase tracking-wider theme-gold whitespace-nowrap" id="skill-inspector-name">Where it was used</span>
+<p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="skill-inspector-note">Hover, focus or tap a tool to see where it went to work.</p>
+</div>
+</div>
 <!-- Signature Quote Banner (Replicated directly from live site) -->
 <div class="p-5 sm:p-6 rounded-2xl card-in-sec-b border flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-sm"><div class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-[#9A6A12] animate-pulse"></span><p class="font-['Caveat'] text-xl sm:text-2xl theme-handwritten tracking-wide">✦ “Always keep your curiosity alive.”—Always learning, exploring newer models, algorithms, and analytical pipelines.</p></div></div>
 </div>
@@ -1048,6 +1061,64 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         if (navigator.clipboard) navigator.clipboard.writeText('prathamrangoon2007@gmail.com').then(done).catch(done);
         else done();
       };
+
+/* ------------------------------------- 4. skills filters + inspector */
+  var NOTES = {
+    'Python': 'The language behind all four projects: the churn and fare models, and the Nassau and coffee analyses.',
+    'SQL': 'Relational querying. SQL (Basic) certificate from HackerRank, July 2026.',
+    'MySQL / MariaDB': 'Relational database work from coursework, alongside the SQL above.',
+    'Data Analysis': 'The Nassau and coffee retail datasets, where the question was which products actually make money.',
+    'EDA': 'Where both internship projects started: auditing missing values and skew before any model was trained.',
+    'Pandas': 'Cleaning and reshaping the Nassau distributor sheets and the 149k-row coffee ledger.',
+    'NumPy': 'Array maths under the Nassau margin calculations and the fare feature bins.',
+    'Matplotlib': 'Static charts in the Afficionado Coffee Roasters dashboard.',
+    'Seaborn': 'Distribution and category plots for the coffee menu analysis.',
+    'Data Viz': 'Four live Streamlit dashboards, plus the Plotly and Matplotlib charts inside them.',
+    'Power BI': 'Coursework and practice dashboards. The four projects above are built in Streamlit, not Power BI.',
+    'Git / GitHub': 'All four projects are public repos on github.com/Pratham719.',
+    'Streamlit': 'All four live apps: churn, flight fare, Nassau margin and coffee revenue.'
+  };
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#skills-grid .theme-chip'));
+  var noteName = document.getElementById('skill-inspector-name');
+  var noteBody = document.getElementById('skill-inspector-note');
+  var inspector = document.getElementById('skill-inspector');
+  var DEFAULT_NOTE = 'Hover, focus or tap a tool to see where it went to work.';
+
+  function showNote(name) {
+    if (!noteName || !noteBody) return;
+    noteName.textContent = name;
+    noteBody.textContent = NOTES[name] || DEFAULT_NOTE;
+    if (inspector) {
+      var body = inspector.querySelector('.theme-inner');
+      if (body) body.classList.add('is-live');
+    }
+  }
+
+  function clearNote() {
+    if (!noteName || !noteBody) return;
+    noteName.textContent = 'Where it was used';
+    noteBody.textContent = DEFAULT_NOTE;
+    if (inspector) {
+      var body = inspector.querySelector('.theme-inner');
+      if (body) body.classList.remove('is-live');
+    }
+  }
+
+  chips.forEach(function (chip) {
+    var name = chip.getAttribute('data-skill');
+    chip.setAttribute('tabindex', '0');
+    chip.setAttribute('role', 'button');
+    chip.setAttribute('aria-label', name + ': show where it was used');
+    chip.addEventListener('mouseenter', function () { showNote(name); });
+    chip.addEventListener('focus', function () { showNote(name); });
+    chip.addEventListener('click', function () { showNote(name); });
+    chip.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showNote(name); }
+    });
+    chip.addEventListener('mouseleave', clearNote);
+    chip.addEventListener('blur', clearNote);
+  });
 
         window.spotlightProject = function (id) {
         window.closeProjectBrief(true);
