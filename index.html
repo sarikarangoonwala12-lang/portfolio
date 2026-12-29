@@ -638,7 +638,8 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
       <button class="min-h-[44px] px-4 py-2 rounded-xl theme-inner border border-[var(--border-color)] text-xs font-mono theme-green font-semibold flex items-center gap-2 hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95 shadow-sm" onclick="closeProjectBrief()" type="button">
         <span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Back to Projects</span>
       </button>
-      <div class="order-3 w-full justify-center sm:order-none sm:w-auto flex items-center gap-2 font-mono text-xs theme-text-sub">
+      <div class="flex items-center justify-between gap-3 w-full sm:w-auto sm:justify-end">
+      <div class="flex items-center gap-2 font-mono text-[10px] sm:text-xs theme-text-sub">
         <span class="w-2 h-2 rounded-full animate-pulse" style="background-color:var(--accent-green);"></span>
         <span>Project Case Study Brief</span>
       </div>
@@ -650,6 +651,7 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         <button class="min-h-[40px] w-[40px] sm:min-h-[44px] sm:w-[44px] rounded-xl theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95" id="brief-next" onclick="stepProjectBrief(1)" type="button" aria-label="Next project brief">
           <span class="material-symbols-outlined text-[18px]">chevron_right</span>
         </button>
+      </div>
       </div>
     </div>
     <div class="mb-8" id="brief-header">
