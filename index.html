@@ -440,8 +440,8 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
                 </div>
                 <div class="space-y-4 text-base sm:text-lg leading-relaxed theme-text-sub">
                   <p class="italic text-current font-serif font-medium">“I enjoy turning raw data into meaningful insights and continuously learning through hands-on projects and internships.”</p>
-                  <p>I am an Integrated MSc Information Technology student building a strong foundation in Data Science and Analytics. Whether cleaning unstructured tables, designing Python workflows, writing optimized SQL queries, or building dashboards in Power BI, I love uncovering the quiet stories inside data.</p>
-                  <p>My philosophy aligns with patient craft: deeply understanding problems before modeling solutions, verifying facts through structured EDA, and communicating insights with clarity.</p>
+                  <p>I am an Integrated MSc Information Technology student in Surat, building my base in data science and analytics. I clean messy tables, write Python and SQL, and build dashboards in Power BI and Streamlit. Most of what I know comes from the four live apps I built during two internships.</p>
+                  <p>I try to understand a problem before I model it. That means checking the data first, testing the result on data the model has not seen, and saying plainly what the numbers do and do not show.</p>
                 </div>
               </div>
               <div class="mt-8 pt-6 border-t border-[var(--border-color)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono w-full">
@@ -638,9 +638,18 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
       <button class="min-h-[44px] px-4 py-2 rounded-xl theme-inner border border-[var(--border-color)] text-xs font-mono theme-green font-semibold flex items-center gap-2 hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95 shadow-sm" onclick="closeProjectBrief()" type="button">
         <span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Back to Projects</span>
       </button>
-      <div class="flex items-center gap-2 font-mono text-xs theme-text-sub">
+      <div class="order-3 w-full justify-center sm:order-none sm:w-auto flex items-center gap-2 font-mono text-xs theme-text-sub">
         <span class="w-2 h-2 rounded-full animate-pulse" style="background-color:var(--accent-green);"></span>
         <span>Project Case Study Brief</span>
+      </div>
+      <div class="flex items-center gap-1.5" id="brief-nav">
+        <button class="min-h-[40px] w-[40px] sm:min-h-[44px] sm:w-[44px] rounded-xl theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95" id="brief-prev" onclick="stepProjectBrief(-1)" type="button" aria-label="Previous project brief">
+          <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+        </button>
+        <span class="font-mono text-[11px] theme-text-sub tabular-nums px-1 whitespace-nowrap" id="brief-counter">1 / 4</span>
+        <button class="min-h-[40px] w-[40px] sm:min-h-[44px] sm:w-[44px] rounded-xl theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95" id="brief-next" onclick="stepProjectBrief(1)" type="button" aria-label="Next project brief">
+          <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+        </button>
       </div>
     </div>
     <div class="mb-8" id="brief-header">
@@ -653,10 +662,7 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
     <div class="space-y-8">
       <div>
         <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">target</span><span>01. What it does</span></h4>
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <p class="text-sm sm:text-base leading-relaxed text-current max-w-2xl" id="brief-what"></p>
-          <div class="text-right shrink-0"><div class="text-lg sm:text-xl font-mono font-bold theme-green leading-none" id="brief-headline-val"></div><div class="text-[11px] font-mono theme-text-sub mt-1" id="brief-headline-label"></div></div>
-        </div>
+        <p class="text-sm sm:text-base leading-relaxed text-current max-w-3xl" id="brief-what"></p>
       </div>
       <div>
         <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">database</span><span>02. The data</span></h4>
@@ -679,15 +685,11 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
       </div>
       <div>
         <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">insights</span><span>04. What came out</span></h4>
-        <div class="p-5 rounded-xl theme-inner border border-[var(--border-color)]">
-          <div class="text-xs font-mono theme-text-sub mb-1" id="brief-result-label"></div>
-          <div class="text-xs sm:text-sm font-mono font-bold theme-green mb-1" id="brief-result-val"></div>
-          <p class="text-xs theme-text-sub leading-relaxed" id="brief-result-exp"></p>
-          <p class="text-xs sm:text-sm font-mono theme-text-sub mt-3" id="brief-result-2"></p>
-          <div class="space-y-2 text-xs sm:text-sm theme-text-sub border-t border-[var(--border-color)] pt-4 mt-4">
-            <p class="flex items-start gap-2"><span class="material-symbols-outlined text-[15px] theme-green shrink-0 mt-[2px]">trending_up</span><span id="brief-note-1"></span></p>
-            <p class="flex items-start gap-2"><span class="material-symbols-outlined text-[15px] theme-gold shrink-0 mt-[2px]">trending_up</span><span id="brief-note-2"></span></p>
-          </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3" id="brief-kpis"></div>
+        <p class="text-xs theme-text-sub leading-relaxed mt-3" id="brief-caption"></p>
+        <div class="space-y-2 text-xs sm:text-sm theme-text-sub border-t border-[var(--border-color)] pt-4 mt-4">
+          <p class="flex items-start gap-2"><span class="material-symbols-outlined text-[15px] theme-green shrink-0 mt-[2px]">trending_up</span><span id="brief-note-1"></span></p>
+          <p class="flex items-start gap-2"><span class="material-symbols-outlined text-[15px] theme-gold shrink-0 mt-[2px]">trending_up</span><span id="brief-note-2"></span></p>
         </div>
       </div>
       <div>
@@ -698,16 +700,25 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">school</span><span>06. What I learnt</span></h4>
         <p class="text-sm leading-relaxed text-current" id="brief-learnt"></p>
       </div>
-      <div class="flex flex-wrap items-center gap-4 pt-2" id="brief-links">
-        <a class="min-h-[44px] px-6 py-3 rounded-xl text-xs font-mono hover:opacity-90 flex items-center gap-2 shadow font-medium cursor-pointer" href="#" id="brief-link-live" rel="noopener noreferrer" target="_blank" style="background-color:var(--btn-primary-bg);color:var(--btn-primary-text);"><span class="material-symbols-outlined text-[16px]">visibility</span><span>Live Demo Application</span></a>
-        <a class="min-h-[44px] px-6 py-3 rounded-xl theme-inner text-xs font-mono hover:border-[var(--accent-green)] border border-[var(--border-color)] flex items-center gap-2 text-current cursor-pointer font-medium" href="#" id="brief-link-source" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">code</span><span>GitHub Source Code</span></a>
+      <div class="flex flex-wrap items-center gap-2.5 pt-2" id="brief-links">
+        <a class="w-[120px] h-[40px] rounded-[8px] text-white text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow cursor-pointer text-center" href="#" id="brief-link-live" rel="noopener noreferrer" target="_blank" style="background-color: rgb(28, 72, 48);"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Demo</span></a>
+        <a class="project-gh-btn w-[120px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:border-[#1C4830] flex items-center justify-center gap-1.5 cursor-pointer text-center shadow-sm" href="#" id="brief-link-source" rel="noopener noreferrer" target="_blank" style="background-color: rgb(255, 255, 255); color: rgb(30, 46, 35); border: 1px solid rgb(220, 211, 193);"><svg class="w-4 h-4 flex-shrink-0 text-current" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><line x1="2" x2="22" y1="8" y2="8"></line><path d="M5.5 12l2.5 2-2.5 2"></path><line x1="11" x2="15" y1="16" y2="16"></line></svg><span>GitHub</span></a>
       </div>
     </div>
     <div class="pt-8 mt-10 border-t border-[var(--border-color)] flex items-center justify-between">
       <button class="min-h-[44px] px-5 py-2.5 rounded-xl theme-inner border border-[var(--border-color)] text-xs font-mono theme-green font-semibold flex items-center gap-2 hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95 shadow-sm" onclick="closeProjectBrief()" type="button">
         <span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Back to Projects</span>
       </button>
-      <span class="text-xs font-mono theme-text-sub font-medium">Pratham Rangoonwala · Applied Folio</span>
+      <div class="flex items-center gap-1.5" id="brief-nav-bottom">
+        <button class="min-h-[40px] w-[40px] sm:min-h-[44px] sm:w-[44px] rounded-xl theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95" id="brief-prev-bottom" onclick="stepProjectBrief(-1)" type="button" aria-label="Previous project brief">
+          <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+        </button>
+        <span class="font-mono text-[11px] theme-text-sub tabular-nums px-1 whitespace-nowrap" id="brief-counter-bottom">1 / 4</span>
+        <button class="min-h-[40px] w-[40px] sm:min-h-[44px] sm:w-[44px] rounded-xl theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95" id="brief-next-bottom" onclick="stepProjectBrief(1)" type="button" aria-label="Next project brief">
+          <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+        </button>
+      </div>
+      <span class="text-xs font-mono theme-text-sub font-medium">Applied Folio</span>
     </div>
   </div>
 </div>
@@ -1132,8 +1143,7 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
       const projectBriefData = {
         churn: {
           title: 'SaaS Churn Prediction Engine', company: 'Naviotech Project', category: 'Streamlit & ML',
-          what: 'Scores B2B SaaS accounts for churn risk ahead of renewal, and puts the risk in a six-tab Streamlit dashboard.',
-          headline: ['0.762', 'balanced F1-score'],
+          what: 'Scores B2B SaaS accounts for churn risk ahead of renewal, and puts the risk in a six-tab Streamlit dashboard. On the held-out test set the classifier scores [[0.762]] F1.',
           data: {
             source: 'Kaggle',
             rows: '500 enterprise accounts, one row each, 110 of them churned.',
@@ -1142,16 +1152,21 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
             messy: 'Missing telemetry and heavy class skew, 110 churn events in 500 accounts.'
           },
           steps: [
-            'Audited missing telemetry and addressed skew across contractual tiers with stratified sampling.',
-            'Built rolling 90-day engagement degradation metrics and seat allocation versus actual logins.',
-            'Tuned Gradient Boosting to prioritise recall on churn events over the majority renewal class.',
-            'Packaged the inference pipeline into a six-tab Streamlit app with live threshold controls.'
+            'Handled missing values across the five tables and checked the skew: 110 of 500 accounts had churned.',
+            'Gave each account a prediction date and used only records from before that date, so the churn label could not leak in.',
+            'Compared Logistic Regression, Random Forest and Gradient Boosting on a validation set, then set the decision threshold to 0.40 to catch more churners.',
+            'Built the six-tab Streamlit dashboard, with filters for country, plan tier and industry.'
           ],
-          result: { label: 'ROC-AUC on the held-out test set', val: '0.876', exp: 'Scored once on 100 unseen accounts, 22 of them churned.' },
-          result2: 'Accuracy 0.900, precision 0.800, recall 0.727, F1 0.762.',
+          kpis: [
+            { val: '0.762', label: 'F1 score' },
+            { val: '0.876', label: 'ROC-AUC' },
+            { val: '0.900', label: 'Accuracy' },
+            { val: '0.727', label: 'Recall' }
+          ],
+          caption: 'Scored once on 100 accounts the model had not seen, 22 of them churned.',
           notes: [
-            'Average MRR, auto-renew count and tenure months were the top three features by importance.',
-            'License utilization cliffs within 60 days of renewal were the strongest early churn signal.'
+            'Average MRR, auto-renew count and tenure months were the top three features.',
+            'Churn runs about 22% in every plan tier, so plan alone does not separate churners.'
           ],
           learnt: 'The dataset decides the answer. A leaked label or 40 percent churn makes a model look clever and teach nothing.',
           tools: ['Python 3.11', 'Gradient Boosting', 'Scikit-Learn', 'Plotly', 'Streamlit'],
@@ -1159,8 +1174,7 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         },
         flight: {
           title: 'Flight Fare Intelligence & Hedging', company: 'Naviotech Project', category: 'Streamlit & ML',
-          what: 'Predicts Indian domestic airfares from route, cabin and booking lead time, and shows what booking late actually costs.',
-          headline: ['0.953', 'R² on the fare model'],
+          what: 'Predicts Indian domestic airfares from route, cabin and booking lead time, and shows what booking late actually costs. On a random split the fare model scores [[0.953]] R\u00b2.',
           data: {
             source: '',
             rows: '445,366 fare quotes, one row each.',
@@ -1169,16 +1183,21 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
             messy: 'Duplicate logs, and the same flight repeated across many dates, which flatters a random split.'
           },
           steps: [
-            'Cleaned 445k records, validated timestamps and removed duplicate logs.',
-            'Engineered lead-time bins, route-airline features and departure-hour signals.',
-            'Trained HistGradientBoostingRegressor on log fare with a 3-fold randomized search.',
-            'Shipped a Streamlit fare predictor with a booking-window explorer.'
+            'Cleaned 445,366 fare quotes: fixed the number formats, dropped 6,722 rows with missing values or duplicates, and added a route column.',
+            'Added features for days left, route, airline, cabin class and departure hour.',
+            'Trained a HistGradientBoosting model on log fare and tuned it with a 3-fold randomized search.',
+            'Scored it on a random split and again with whole flights held out, then built the Streamlit dashboard and fare predictor.'
           ],
-          result: { label: 'Mean absolute error', val: '₹2,386', exp: 'On a random 80/20 split, 89,074 held-out flights.' },
-          result2: 'R² 0.953 on the random split, 0.909 when whole flights are held out.',
+          kpis: [
+            { val: '0.953', label: 'R\u00b2, random split' },
+            { val: '0.909', label: 'R\u00b2, new flights' },
+            { val: '\u20b92,386', label: 'Mean abs error' },
+            { val: '10.8%', label: 'Mean abs % error' }
+          ],
+          caption: 'On flights the model has not seen, 44% of estimates land within 10% of the listed fare.',
           notes: [
-            'Economy fares run 49% higher inside the final 3 days than 22+ days out, ₹13,461 against ₹9,054.',
-            'On flights the model has not seen, 44% of estimates land within 10% of the listed fare.'
+            'Economy fares run 49% higher inside the final 3 days than 22+ days out, \u20b913,461 against \u20b99,054.',
+            'Class is the strongest feature, then duration, route and airline.'
           ],
           learnt: 'The last three days run about 49 percent above the three-week price, so it is two problems, not one.',
           tools: ['Python', 'HistGradientBoosting', 'Pandas', 'Plotly', 'Streamlit'],
@@ -1186,26 +1205,30 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         },
         nassau: {
           title: 'Nassau Candy Margin & Profitability', company: 'Unified Mentor', category: 'Retail Analytics',
-          what: 'Attributes gross profit down to SKU and division, so the business can see where the margin actually sits.',
-          headline: ['95%+', 'of profit from chocolate'],
+          what: 'Attributes gross profit down to SKU and division, so the business can see where the margin actually sits. Chocolate alone carries [[95.2%]] of gross profit.',
           data: {
             source: 'Wholesale and retail distributor logs from the Unified Mentor internship.',
             rows: '10,194 order lines from 8,549 orders in 2025.',
             cols: '18 columns: division, product, units, sales, cost, gross profit, order and ship dates.',
             target: 'Gross profit per SKU.',
-            messy: 'Invoice margins had to be reconciled against nominal list prices before any product could be ranked.'
+            messy: 'Most of the 15 products contribute under 1% of profit each, which buries the five that carry the rest.'
           },
           steps: [
-            'Audited the multi-sheet distributor data and reconciled invoice margins against list prices.',
-            'Calculated unit contribution margins and volume velocity per SKU.',
-            'Applied Pareto analysis to split tier-1 drivers from the long tail.',
-            'Delivered an interactive executive margin dashboard in Streamlit.'
+            'Loaded the distributor order data and checked the sales, cost and profit columns before ranking anything.',
+            'Calculated gross profit and margin per product and per division.',
+            'Ranked products by profit share and grouped everything under 1% into one "Other" bar, so the chart stayed readable.',
+            'Built the Streamlit dashboard with treemaps, Pareto charts and margin trends.'
           ],
-          result: { label: 'Chocolate share of gross profit', val: '95%+', exp: 'One of three divisions carries almost all of the profit.' },
-          result2: 'Top 5 SKUs ≈ 95% of gross profit; the largest single SKU alone carries about 21%.',
+          kpis: [
+            { val: '95.2%', label: 'Profit from chocolate' },
+            { val: '20.9%', label: 'Largest single SKU' },
+            { val: '5 of 15', label: 'SKUs making 95% of profit' },
+            { val: '\u20b937,724', label: 'Total gross profit' }
+          ],
+          caption: 'Five Wonka Bar lines carry \u20b935,912 of the \u20b937,724 total.',
           notes: [
             'All five top SKUs are Wonka Bar lines; the other ten products share the remaining 5%.',
-            'Non-chocolate novelty lines carried volume with thin unit margins.'
+            'Sugar and Other together contribute less than 5% of gross profit.'
           ],
           learnt: 'The biggest seller by revenue is not the biggest earner. Revenue counts what comes in, margin counts what is left after cost and discount, and the two rank products differently.',
           tools: ['Python', 'Pandas', 'NumPy', 'Plotly', 'Streamlit'],
@@ -1213,23 +1236,27 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         },
         coffee: {
           title: 'Afficionado Coffee Roasters Telemetry', company: 'Unified Mentor', category: 'Retail Analytics',
-          what: 'Audits store POS transactions to show which menu items carry the revenue and which ones only take up shelf space.',
-          headline: ['42 / 80', 'SKUs make 80% of revenue'],
+          what: 'Audits store POS transactions to show which menu items carry the revenue and which ones only take up shelf space. [[42 of 80]] products make 80% of the revenue.',
           data: {
             source: 'Store POS transaction logs from the Unified Mentor internship.',
             rows: '149,000+ POS rows.',
             cols: 'Item, category, quantity, timestamp, store ID.',
             target: 'Revenue contribution per SKU.',
-            messy: 'Timestamps were inconsistent across stores, and the ledger needed checking for anomalies and missing prices.'
+            messy: 'Revenue is spread thin: 38 of the 80 products together make only 20% of it.'
           },
           steps: [
-            'Parsed the transaction logs and standardised timestamp formats across stores.',
-            'Segmented hourly demand to isolate the morning peak.',
-            'Built cumulative Pareto revenue curves across all 80 menu items.',
-            'Deployed a four-tab Streamlit dashboard for store managers.'
+            'Loaded 149,000+ POS rows and checked the price and quantity columns before any ranking.',
+            'Broke revenue down by product and by category, and ranked all 80 products.',
+            'Built the cumulative Pareto curve, which showed 42 products making 80% of revenue.',
+            'Built an interactive Streamlit dashboard with a revenue treemap, a product matrix and an hourly demand heatmap.'
           ],
-          result: { label: 'SKUs that make 80% of revenue', val: '42 / 80', exp: 'A flat curve, not a classic 80/20: 52.5% of the menu carries 80% of revenue.' },
-          result2: 'Top item holds only 3.03% of revenue. 214,470 units sold at ₹3.26 average revenue per unit.',
+          kpis: [
+            { val: '149K+', label: 'Transactions' },
+            { val: '42 of 80', label: 'Products making 80% of revenue' },
+            { val: '3.03%', label: 'Top product share' },
+            { val: '214,470', label: 'Units sold' }
+          ],
+          caption: '52.5% of the menu carries 80% of revenue, a flatter curve than a classic 80/20.',
           notes: [
             'Coffee is 38.6% of revenue and tea 28.1%; the long tail of smaller categories takes the last 5.4%.',
             'Sales peak at 10:00 and bottom out at 20:00, which points at staffing and inventory timing.'
@@ -1240,7 +1267,25 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         }
       };
 
+      const briefOrder = ['flight', 'churn', 'nassau', 'coffee'];
       let activeId = null, prevScroll = 0;
+
+      function briefEscape(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function briefStatLine(text) {
+        return briefEscape(text).replace(/\[\[(.+?)\]\]/g, '<span class="theme-green font-semibold">$1</span>');
+      }
+
+      function paintBriefNav(id) {
+        const i = briefOrder.indexOf(id);
+        const label = (i < 0 ? 1 : i + 1) + ' / ' + briefOrder.length;
+        ['brief-counter', 'brief-counter-bottom'].forEach(function (cid) {
+          const el = document.getElementById(cid);
+          if (el) el.textContent = label;
+        });
+      }
 
       window.openProjectBrief = function (id) {
         const d = projectBriefData[id]; if (!d) return;
@@ -1249,32 +1294,40 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         document.getElementById('brief-title').textContent = d.title;
         document.getElementById('brief-company').textContent = d.company;
         document.getElementById('brief-category').textContent = d.category;
-        document.getElementById('brief-what').textContent = d.what;
-        document.getElementById('brief-headline-val').textContent = d.headline[0];
-        document.getElementById('brief-headline-label').textContent = d.headline[1];
+        document.getElementById('brief-what').innerHTML = briefStatLine(d.what);
         const sourceField = document.getElementById('brief-data-source');
         sourceField.closest('.p-4').classList.toggle('hidden', !d.data.source);
         ['source', 'rows', 'cols', 'target', 'messy'].forEach(k => {
           document.getElementById('brief-data-' + k).textContent = d.data[k] || '';
         });
-        d.steps.forEach((s, i) => document.getElementById('brief-step-' + (i + 1)).textContent = s);
-        document.getElementById('brief-result-label').textContent = d.result.label;
-        document.getElementById('brief-result-val').textContent = d.result.val;
-        document.getElementById('brief-result-exp').textContent = d.result.exp;
-        document.getElementById('brief-result-2').textContent = d.result2;
+        d.steps.forEach((st, i) => document.getElementById('brief-step-' + (i + 1)).textContent = st);
+        document.getElementById('brief-kpis').innerHTML = d.kpis.map(function (k) {
+          return '<div class="rounded-xl theme-inner border border-[var(--border-color)] px-3 py-3"><div class="font-mono font-bold theme-green text-base sm:text-xl leading-none">' + k.val + '</div><div class="text-[10px] sm:text-[11px] font-mono theme-text-sub leading-tight mt-1.5">' + k.label + '</div></div>';
+        }).join('');
+        document.getElementById('brief-caption').textContent = d.caption;
         document.getElementById('brief-note-1').textContent = d.notes[0];
         document.getElementById('brief-note-2').textContent = d.notes[1];
         document.getElementById('brief-learnt').textContent = d.learnt;
         document.getElementById('brief-tools').innerHTML = d.tools.map((t, i) => `<span class="px-3 py-1 rounded-lg theme-inner border border-[var(--border-color)] text-xs font-mono font-medium ${i % 2 === 0 ? 'theme-green' : 'theme-gold'}">${t}</span>`).join('');
         document.getElementById('brief-link-live').href = d.liveUrl;
         document.getElementById('brief-link-source').href = d.sourceUrl;
+        paintBriefNav(id);
         const grid = document.getElementById('project-cards-grid');
         const view = document.getElementById('project-brief-view');
         if (grid && view) {
           grid.classList.add('hidden');
           view.classList.remove('hidden');
-          view.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const head = document.querySelector('header');
+          const off = (head ? head.getBoundingClientRect().height : 0) + 16;
+          window.scrollTo({ top: window.scrollY + view.getBoundingClientRect().top - off, behavior: 'smooth' });
         }
+      };
+
+      window.stepProjectBrief = function (delta) {
+        if (!activeId) return;
+        const i = briefOrder.indexOf(activeId);
+        const next = (i + delta + briefOrder.length) % briefOrder.length;
+        window.openProjectBrief(briefOrder[next]);
       };
 
       window.closeProjectBrief = function (skip) {
@@ -1292,7 +1345,14 @@ html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3
         }
       };
 
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && activeId) window.closeProjectBrief(); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && activeId) { window.closeProjectBrief(); return; }
+        if (!activeId) return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') window.stepProjectBrief(1);
+        if (e.key === 'ArrowLeft') window.stepProjectBrief(-1);
+      });
 
     })();
   </script>  <script>
